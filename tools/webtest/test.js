@@ -87,6 +87,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     bar.barTop === 0 && bar.metaLeft < bar.width / 4 && bar.langRight > bar.width * 3 / 4);
   check("右上に「日本語」「English」があり、日本語が選択中", bar.labels.join(",") === "日本語,English" && bar.active === "日本語");
 
+  // 生成AIで作成したことの注意書きが、メニューのすぐ下（本文より上）に出る
+  const notice = await page.evaluate(() => {
+    const el = document.querySelector(".ai-notice");
+    const top = (sel) => document.querySelector(sel).getBoundingClientRect().top;
+    return el ? { text: el.textContent.trim(), below: top(".ai-notice") >= top(".site-header"), above: top(".ai-notice") < top("#view") } : null;
+  });
+  check("上部に生成AIの注意書きが出る",
+    notice && notice.text === "⚠️このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります⚠️" && notice.below && notice.above,
+    notice ? notice.text : "なし");
+
   // タブのアイコン（盾と南京錠）が指定されていて、ファイルを読み込める
   const icons = await page.evaluate(async () => {
     const hrefs = [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].map((l) => l.href);
@@ -219,6 +229,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(150);
   await scan("home");
   const metaEn = await page.$eval("#site-meta", (el) => el.textContent);
+  const noticeEn = await page.$eval(".ai-notice", (el) => el.textContent.trim());
+  check("英語版の注意書き", noticeEn === "⚠️ This site was created with generative AI, so it may contain incorrect information. ⚠️", noticeEn);
   const othersEn = await page.$$eval(".other-sites a", (els) => els.map((a) => a.textContent));
   check("英語版のほかのサイトの名前", othersEn.join(" | ") === "AI Site Finder (Japanese) | Word & Excel Skill Dojo (Japanese)", othersEn.join(" | "));
   check("英語版の左上の表示", metaEn === `Last updated: ${updated}　Created by Ma-kun`, metaEn);
