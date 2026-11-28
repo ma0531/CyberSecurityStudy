@@ -126,6 +126,8 @@
       footerLatest: ["内容は一般的な知識に基づいています。最新の脅威は ", "おすすめWebサイト", " で確認してください。"],
       footerAnalytics: ["このサイトでは、閲覧状況を把握するために Google アナリティクスを使っています。データは Cookie を使って匿名で集められ、個人を特定するものではありません。詳しくは ", "Google のポリシー", " をご覧ください。"],
       googlePolicyUrl: "https://policies.google.com/technologies/partner-sites?hl=ja",
+      otherSitesTitle: "作成者のほかのサイト",
+      otherSites: ["AIサイト検索ガイド", "Word、Excelスキル向上道場"],
     },
     en: {
       brand: "Cybersecurity Study",
@@ -239,6 +241,8 @@
       footerLatest: ["The content is based on general knowledge. Check ", "Recommended Websites", " for the latest threats."],
       footerAnalytics: ["This site uses Google Analytics to understand how it is used. The data is collected anonymously using cookies and does not identify you personally. For details, see ", "Google's policy", "."],
       googlePolicyUrl: "https://policies.google.com/technologies/partner-sites?hl=en",
+      otherSitesTitle: "Other sites by the creator",
+      otherSites: ["AI Site Finder (Japanese)", "Word & Excel Skill Dojo (Japanese)"],
     },
   };
 
@@ -250,6 +254,11 @@
   const LEVELS = T.levels;
   const ALL_LEVELS = "all";        // 「全レベルから出題」を表す特別なキー
   const QUIZ_COUNTS = [10, 20, 50, null]; // null は「全問」
+  // フッターに載せる、作成者のほかのサイト（表示名は TEXT の otherSites）
+  const OTHER_SITE_URLS = [
+    "https://ma0531.github.io/ai-tools-search-guide/",
+    "https://ma0531.github.io/word-excel-learning/index.html",
+  ];
 
   const DATA = window.CYBER_DATA;
   const view = document.getElementById("view");
@@ -405,7 +414,14 @@
     document.getElementById("site-footer").replaceChildren(
       h("p", {}, T.footerCaution),
       h("p", {}, T.footerLatest[0], h("a", { href: "#/websites" }, T.footerLatest[1]), T.footerLatest[2]),
-      h("p", {}, T.footerAnalytics[0], externalLink(T.googlePolicyUrl, T.footerAnalytics[1]), T.footerAnalytics[2])
+      h("p", {}, T.footerAnalytics[0], externalLink(T.googlePolicyUrl, T.footerAnalytics[1]), T.footerAnalytics[2]),
+      // GitHub で公開している、作成者のほかのサイト（並び順は OTHER_SITE_URLS と T.otherSites で合わせる）
+      h(
+        "nav",
+        { class: "other-sites", "aria-label": T.otherSitesTitle },
+        h("p", { class: "other-sites-title" }, T.otherSitesTitle),
+        h("ul", {}, OTHER_SITE_URLS.map((url, i) => h("li", {}, externalLink(url, T.otherSites[i]))))
+      )
     );
   }
 
