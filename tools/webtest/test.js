@@ -1,4 +1,4 @@
-// Web版（docs/）の動作確認。ヘッドレスの Edge で実際に画面を操作して確かめる。
+// Web版（docs/）の動作確認。ヘッドレスの Edge（起動できなければ Chrome）で実際に画面を操作して確かめる。
 //
 // 使い方:
 //   1) このフォルダで一度だけ:  npm install
@@ -7,12 +7,11 @@
 //      公開サイトを確かめるとき: node test.js https://ma0531.github.io/CyberSecurityStudy/index.html
 //
 // 第2引数にフォルダを渡すと、スクリーンショットを保存する。
-const puppeteer = require("puppeteer-core");
+const { launchBrowser } = require("./launch"); // Edge で起動できないときは Chrome を使う
 const path = require("path");
 
 const SITE = process.argv[2];
 const SHOT_DIR = process.argv[3] || null;
-const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 if (!SITE) {
   console.error("使い方: node test.js <サイトのURL> [スクリーンショットの保存先]");
   process.exit(2);
@@ -28,7 +27,7 @@ function check(name, ok, detail = "") {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: EDGE, headless: true, args: ["--no-sandbox"] });
+  const browser = await launchBrowser();
   const page = await browser.newPage();
   await page.setViewport({ width: 1100, height: 800 });
   const errors = [];
@@ -95,6 +94,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     return { names: hrefs.map((u) => u.split("/").pop()), ok };
   });
   check("タブのアイコンが読み込める", icons.names.includes("favicon.svg") && icons.ok.length === 3 && icons.ok.every(Boolean), icons.names.join(", "));
+
+  // フッターに、作成者のほかのサイトへのリンクがある（新しいタブで開く）
+  const others = await page.$$eval(".other-sites a", (els) => els.map((a) => ({ text: a.textContent, href: a.href, blank: a.target === "_blank" && a.rel.includes("noopener") })));
+  check("フッターに作成者のほかのサイト（2件）",
+    others.length === 2 &&
+    others[0].text === "AIサイト検索ガイド" && others[0].href === "https://ma0531.github.io/ai-tools-search-guide/" &&
+    others[1].text === "Word、Excelスキル向上道場" && others[1].href === "https://ma0531.github.io/word-excel-learning/index.html" &&
+    others.every((o) => o.blank), others.map((o) => o.text).join(", "));
 
   const heroWidth = await page.$eval(".hero-visual img", (img) => (img.complete ? img.naturalWidth : 0));
   check("ヒーローの写真が表示される", heroWidth > 0, `幅 ${heroWidth}px`);

@@ -2,7 +2,7 @@
   "name": "cyber-study-webtest",
   "version": "1.0.0",
   "private": true,
-  "description": "Web版（docs/）をヘッドレスの Edge で操作して確かめるテスト",
+  "description": "Web版（docs/）をヘッドレスの Edge（起動できなければ Chrome）で操作して確かめるテスト",
   "scripts": {
     "test": "node test.js http://127.0.0.1:8800/index.html"
   },
