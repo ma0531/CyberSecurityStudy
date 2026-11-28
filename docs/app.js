@@ -242,7 +242,7 @@
       footerAnalytics: ["This site uses Google Analytics to understand how it is used. The data is collected anonymously using cookies and does not identify you personally. For details, see ", "Google's policy", "."],
       googlePolicyUrl: "https://policies.google.com/technologies/partner-sites?hl=en",
       otherSitesTitle: "Other sites by the creator",
-      otherSites: ["AI Site Search Guide (Japanese)", "Word & Excel Skills Dojo (Japanese)"],
+      otherSites: ["AI Site Finder (Japanese)", "Word & Excel Skill Dojo (Japanese)"],
     },
   };
 

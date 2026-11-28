@@ -219,6 +219,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(150);
   await scan("home");
   const metaEn = await page.$eval("#site-meta", (el) => el.textContent);
+  const othersEn = await page.$$eval(".other-sites a", (els) => els.map((a) => a.textContent));
+  check("英語版のほかのサイトの名前", othersEn.join(" | ") === "AI Site Finder (Japanese) | Word & Excel Skill Dojo (Japanese)", othersEn.join(" | "));
   check("英語版の左上の表示", metaEn === `Last updated: ${updated}　Created by Ma-kun`, metaEn);
   for (const h of ["#/lessons/beginner", "#/lessons/intermediate", "#/lessons/advanced", "#/lessons/expert", "#/lesson/B10", "#/lesson/A03", "#/lesson/E05", "#/websites", "#/quiz", "#/nothing"]) {
     await openEn(h);
