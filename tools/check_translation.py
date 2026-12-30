@@ -108,6 +108,21 @@ def main():
             check(set(e) == set(j), f"{name}: キーが違います")
     check_no_japanese(en, "certifications")
 
+    # --- 個人情報保護士の問題集 ---
+    ja = load(ja_dir / "practice_privacy.json")
+    en = load(en_dir / "practice_privacy.json")
+    check([s["id"] for s in en["sections"]] == [s["id"] for s in ja["sections"]], "practice: 分野の並びが違います")
+    check(len(en["notes"]) == len(ja["notes"]), "practice: 注意書きの件数が違います")
+    check([x["url"] for x in en["links"]] == [x["url"] for x in ja["links"]], "practice: リンクの URL が違います")
+    check([q["id"] for q in en["questions"]] == [q["id"] for q in ja["questions"]], "practice: ID の並びが違います")
+    section_ids = {s["id"] for s in ja["sections"]}
+    for j, e in zip(ja["questions"], en["questions"]):
+        check(j["section"] in section_ids and e["section"] == j["section"], f"{j['id']}: 分野が違います")
+        check(e["answer"] == j["answer"], f"{j['id']}: 正解の番号が違います")
+        check(len(j["choices"]) == 4 and len(e["choices"]) == 4, f"{j['id']}: 選択肢が4つではありません")
+        check(len(set(j["choices"])) == 4 and len(set(e["choices"])) == 4, f"{j['id']}: 同じ選択肢が重複しています")
+    check_no_japanese(en, "practice")
+
     if errors:
         print(f"NG: {len(errors)} 件の問題があります")
         for message in errors:

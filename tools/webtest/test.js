@@ -168,17 +168,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ---- 資格一覧 ----
   await open("#/certifications");
   const certNames = ["ITパスポート試験（IP）", "情報セキュリティマネジメント試験（SG）", "基本情報技術者試験（FE）",
-    "情報処理安全確保支援士試験（SC）", "CompTIA Security+", "CISSP"];
-  check("資格一覧に6資格が表示される",
-    (await count("#view article")) === 6 && (await Promise.all(certNames.map(hasText))).every(Boolean));
+    "情報処理安全確保支援士試験（SC）", "個人情報保護士（個人情報保護士認定試験）", "CompTIA Security+", "CISSP"];
+  check("資格一覧に7資格が表示される",
+    (await count("#view article")) === 7 && (await Promise.all(certNames.map(hasText))).every(Boolean));
   const stars = await page.$$eval("#view .difficulty", (els) => els.map((e) => e.textContent.replace("難易度：", "").length));
-  check("難易度の☆（1,2,3,4,3,5 の順）", stars.join(",") === "1,2,3,4,3,5", stars.join(","));
+  check("難易度の☆（1,2,3,4,2,3,5 の順）", stars.join(",") === "1,2,3,4,2,3,5", stars.join(","));
   const heads = await page.$$eval("#view h4", (els) => els.map((e) => e.textContent));
-  check("試験の基本情報・受験方法・申し込みの流れが6資格すべてにある",
-    ["試験の基本情報", "受験方法", "申し込みの流れ"].every((t) => heads.filter((x) => x === t).length === 6));
+  check("試験の基本情報・受験方法・申し込みの流れが7資格すべてにある",
+    ["試験の基本情報", "受験方法", "申し込みの流れ"].every((t) => heads.filter((x) => x === t).length === 7));
   const spec = await page.$$eval("#view ul.spec li", (els) => els.map((e) => e.textContent));
-  check("試験時間・問題数・合格ライン・受験手数料（4項目×6資格）",
-    spec.length === 24 && ["試験時間", "問題数", "合格ライン", "受験手数料"].every((t) => spec.filter((x) => x.startsWith(t)).length === 6));
+  check("試験時間・問題数・合格ライン・受験手数料（4項目×7資格）",
+    spec.length === 28 && ["試験時間", "問題数", "合格ライン", "受験手数料"].every((t) => spec.filter((x) => x.startsWith(t)).length === 7));
   // 2026-11-16 の内容確認で直した数字が、正しい値になっているか
   check("SG の問題数は60問", spec.includes("問題数：60問"));
   check("FE の問題数は科目A 60問・科目B 20問", spec.includes("問題数：科目A 60問、科目B 20問"));
@@ -187,16 +187,43 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     spec.filter((x) => x === "受験手数料：公式サイトで確認").length === 0);
   check("CBT方式の説明が表示される", await hasText("CBT方式とは"));
   const links = await page.$$eval("#view a.btn", (els) => els.map((a) => a.textContent));
-  check("公式サイト6件・申込ページ1件", links.filter((t) => t === "公式サイト").length === 6 && links.filter((t) => t === "申込ページ").length === 1);
+  check("公式サイト7件・申込ページ2件・問題集1件", links.filter((t) => t === "公式サイト").length === 7 && links.filter((t) => t === "申込ページ").length === 2 && links.filter((t) => t === "問題集に挑戦").length === 1);
   check("外部リンクは新しいタブ（noopener）", await page.$$eval("#view a[target=_blank]", (els) => els.every((a) => a.rel.includes("noopener"))));
   await shot("02-certifications.png");
+
+  // ---- 個人情報保護士の問題集 ----
+  await clickText("a", "問題集に挑戦");
+  const practice = await page.evaluate(() => {
+    const p = window.CYBER_DATA.practice;
+    return { total: p.questions.length, sections: p.sections.map((s) => ({ name: s.name, n: p.questions.filter((q) => q.section === s.id).length })) };
+  });
+  check("資格一覧から問題集のページへ移れる", (await hash()) === "#/practice" && (await hasText("個人情報保護士 問題集")) && (await hasText(`全 ${practice.total} 問`)), `${practice.total} 問`);
+  check("分野ごとの挑戦ボタンがある", (await count(".practice-section")) === 3 && (await Promise.all(practice.sections.map((s) => hasText(`挑戦する（${s.n} 問）`)))).every(Boolean));
+  check("改正法を反映していないことの注意書きがある", await hasText("この問題集には、まだ反映していません"));
+  await shot("13-practice.png");
+  // マイナンバー法の分野だけを解き、ほかの分野が混ざらないことを確かめる
+  await clickText("button", `挑戦する（${practice.sections[1].n} 問）`);
+  let onlySection = true;
+  for (let i = 0; i < practice.sections[1].n; i++) {
+    onlySection = onlySection && (await hasText("［マイナンバー法］ PQ"));
+    await page.keyboard.press("Digit1");
+    await wait(120);
+    if (i === 0) await shot("14-practice-quiz.png");
+    await page.keyboard.press("Enter");
+    await wait(120);
+  }
+  check("分野別に出題され、最後まで解ける", onlySection && (await hash()) === "#/quiz/result" && (await hasText(`${practice.sections[1].n} 問中`)) && !(await hasText("undefined")));
+  await clickText("a", "← 戻る");
+  check("結果から問題集のページに戻る", (await hash()) === "#/practice");
+  await clickText("button", "全分野からまとめて挑戦");
+  check("全分野から出題できる", await hasText(`全 ${practice.total} 問`));
 
   // ---- その他 ----
   await open("#/nothing");
   check("存在しないページの表示", await hasText("ページが見つかりません"));
 
   await page.setViewport({ width: 390, height: 844 });
-  for (const [label, h] of [["ホーム", ""], ["レッスン", "#/lesson/A01"], ["資格一覧", "#/certifications"]]) {
+  for (const [label, h] of [["ホーム", ""], ["レッスン", "#/lesson/A01"], ["資格一覧", "#/certifications"], ["問題集", "#/practice"]]) {
     await open(h);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(`スマホ幅で横スクロールなし（${label}）`, overflow <= 0, `はみ出し ${overflow}px`);
@@ -234,7 +261,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const othersEn = await page.$$eval(".other-sites a", (els) => els.map((a) => a.textContent));
   check("英語版のほかのサイトの名前", othersEn.join(" | ") === "AI Site Finder (Japanese) | Word & Excel Skill Dojo (Japanese)", othersEn.join(" | "));
   check("英語版の左上の表示", metaEn === `Last updated: ${updated}　Created by Ma-kun`, metaEn);
-  for (const h of ["#/lessons/beginner", "#/lessons/intermediate", "#/lessons/advanced", "#/lessons/expert", "#/lesson/B10", "#/lesson/A03", "#/lesson/E05", "#/websites", "#/quiz", "#/nothing"]) {
+  for (const h of ["#/lessons/beginner", "#/lessons/intermediate", "#/lessons/advanced", "#/lessons/expert", "#/lesson/B10", "#/lesson/A03", "#/lesson/E05", "#/websites", "#/practice", "#/quiz", "#/nothing"]) {
     await openEn(h);
     await scan(h);
   }

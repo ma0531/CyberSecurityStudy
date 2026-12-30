@@ -38,6 +38,7 @@ def build(data_dir, out_path, updated):
         "questions": {lv: load_json(data_dir, f"questions_{lv}.json")["questions"] for lv in LEVELS},
         "websites": load_json(data_dir, "websites.json"),
         "certifications": load_json(data_dir, "certifications.json"),
+        "practice": load_json(data_dir, "practice_privacy.json"),
     }
 
     body = json.dumps(site, ensure_ascii=False, indent=1)

@@ -4,6 +4,7 @@
  *   メニュー ─┬─ レッスンで学ぶ（一覧 → 本文 → そのレッスンの問題）
  *             ├─ クイズに挑戦（レベル・出題数を選ぶ → クイズ → 結果）
  *             ├─ 資格一覧
+ *             ├─ 個人情報保護士の問題集（分野を選ぶ → クイズ → 結果）
  *             └─ おすすめWebサイト
  * 画面の切り替えは URL のハッシュ（#/lessons/beginner など）で行う。
  * 表示する言語（日本語・英語）は index.html が決めて、その言語のデータ（data.js / data.en.js）を読み込む。
@@ -21,6 +22,7 @@
       navLessons: "レッスン",
       navQuiz: "クイズ",
       navCerts: "資格",
+      navPractice: "問題集",
       navSites: "おすすめWebサイト",
       aiNotice: "⚠️このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります⚠️",
       siteMeta: (date) => `最終更新日：${date}　作成者　ま～君`,
@@ -39,6 +41,7 @@
       entryLessons: ["レッスンで学ぶ", "初級、中級、上級、超級"],
       entryQuiz: ["クイズに挑戦", "初級から超級の問題から出題"],
       entryCerts: ["資格一覧", "関連する資格一覧と受験方法と申し込みサイト"],
+      entryPractice: ["個人情報保護士 問題集", "個人情報保護法・マイナンバー法・安全管理の問題"],
       quickTitle: "確認クイズ",
       quickSub: "学んだことを、1問でおさらいしましょう。",
       quickNext: "別の問題",
@@ -120,6 +123,14 @@
       applyHead: "申し込みの流れ",
       officialSite: "公式サイト",
       applyPage: "申込ページ",
+      practiceButton: "問題集に挑戦",
+      // 個人情報保護士の問題集
+      practiceCounts: (n) => `全 ${n} 問`,
+      practiceAll: "全分野からまとめて挑戦",
+      practiceStart: (n) => `挑戦する（${n} 問）`,
+      practiceAboutExam: "試験の概要と申し込み方法を見る",
+      practiceNotesHead: "この問題集について",
+      practiceLinksHead: "公式の情報",
       // その他
       notFoundTitle: "ページが見つかりません",
       notFoundText: "お探しのページは見つかりませんでした。",
@@ -137,6 +148,7 @@
       navLessons: "Lessons",
       navQuiz: "Quiz",
       navCerts: "Certifications",
+      navPractice: "Practice",
       navSites: "Recommended Websites",
       aiNotice: "⚠️ This site was created with generative AI, so it may contain incorrect information. ⚠️",
       siteMeta: (date) => `Last updated: ${date}　Created by Ma-kun`,
@@ -155,6 +167,7 @@
       entryLessons: ["Learn with lessons", "Beginner, Intermediate, Advanced, Expert"],
       entryQuiz: ["Take a quiz", "Questions from beginner to expert"],
       entryCerts: ["Certifications", "Related certifications, how to take them, and where to apply"],
+      entryPractice: ["Personal information practice", "Questions on privacy law, My Number and security control"],
       quickTitle: "Quick quiz",
       quickSub: "Review what you have learned with one question.",
       quickNext: "Another question",
@@ -236,6 +249,14 @@
       applyHead: "How to apply",
       officialSite: "Official site",
       applyPage: "Application page",
+      practiceButton: "Try the question set",
+      // 個人情報保護士の問題集
+      practiceCounts: (n) => `${n} questions`,
+      practiceAll: "Try all fields together",
+      practiceStart: (n) => `Start (${n} questions)`,
+      practiceAboutExam: "See the exam overview and how to apply",
+      practiceNotesHead: "About this question set",
+      practiceLinksHead: "Official information",
       // その他
       notFoundTitle: "Page not found",
       notFoundText: "The page you are looking for could not be found.",
@@ -290,6 +311,19 @@
       choices: order.map((i) => question.choices[i]),
       answer: order.indexOf(question.answer),
     };
+  }
+
+  // 問題集の問題を作る。sectionId を省くと全分野から出題する。sectionName は分野の表示に使う
+  function buildPractice(sectionId) {
+    const { sections, questions } = DATA.practice;
+    const names = Object.fromEntries(sections.map((s) => [s.id, s.name]));
+    return shuffle(questions.filter((q) => !sectionId || q.section === sectionId))
+      .map((q) => shuffleChoices({ ...q, sectionName: names[q.section] }));
+  }
+
+  // 問題の上に出す目印（問題集は分野名、それ以外はレベル名）と、問題の ID
+  function questionLabel(q) {
+    return `${T.levelTag(q.sectionName || LEVELS[q.level])} ${q.id}`;
   }
 
   // 出題する問題を作る。レッスン指定・出題数の上限に対応する
@@ -469,7 +503,7 @@
           h("figcaption", { class: "hero-caption" }, T.heroCaption)
         )
       ),
-      // 入口（3つのカード）
+      // 入口（4つのカード）
       h(
         "section",
         { class: "section", id: "entries" },
@@ -481,7 +515,8 @@
           { class: "entry-grid" },
           entryCard("01 / LESSON", "#/lessons/beginner", T.entryLessons),
           entryCard("02 / QUIZ", "#/quiz", T.entryQuiz),
-          entryCard("03 / CERTIFICATION", "#/certifications", T.entryCerts)
+          entryCard("03 / CERTIFICATION", "#/certifications", T.entryCerts),
+          entryCard("04 / PRACTICE", "#/practice", T.entryPractice)
         )
       ),
       // 確認クイズ（実際の問題を1問ずつ出題）
@@ -735,7 +770,9 @@
 
   // 問題を用意してクイズを始める
   function startQuiz(params) {
-    const questions = buildQuiz(params.level, params.lessonId, params.count);
+    const questions = params.practice
+      ? buildPractice(params.sectionId)
+      : buildQuiz(params.level, params.lessonId, params.count);
     if (!questions.length) {
       alert(T.noQuestions);
       return;
@@ -787,7 +824,7 @@
       h(
         "section",
         { class: "card quiz" },
-        h("p", { class: "sub" }, `${T.levelTag(LEVELS[q.level])} ${q.id}　${lesson ? lesson.title : ""}`),
+        h("p", { class: "sub" }, `${questionLabel(q)}　${lesson ? lesson.title : ""}`),
         h("h2", { class: "question" }, q.question),
         h("div", { class: "choices" }, choiceButtons),
         feedback
@@ -890,7 +927,7 @@
     return h(
       "div",
       { class: "review" },
-      h("p", { class: "sub" }, `${T.levelTag(LEVELS[q.level])} ${q.id}`),
+      h("p", { class: "sub" }, questionLabel(q)),
       h("p", { class: "bold" }, q.question),
       h("p", {}, T.yourAnswer, h("span", { class: "bad" }, q.choices[selected])),
       h("p", {}, T.correctAnswer, h("span", { class: "good" }, q.choices[q.answer])),
@@ -967,11 +1004,53 @@
                 "div",
                 { class: "cert-actions" },
                 externalLink(item.official_url, T.officialSite, "btn"),
-                item.apply_url ? externalLink(item.apply_url, T.applyPage, "btn primary") : null
+                item.apply_url ? externalLink(item.apply_url, T.applyPage, "btn primary") : null,
+                // このサイトに問題集がある資格だけ、問題集へのボタンを出す
+                item.practice ? h("a", { class: "btn primary", href: "#/practice" }, T.practiceButton) : null
               )
             )
           )
         )
+      )
+    );
+  }
+
+  // ---- 個人情報保護士の問題集（説明・分野ごとの挑戦ボタン・注意書き・公式リンク） ----
+  function renderPractice() {
+    const data = DATA.practice;
+    const start = (title, sectionId) =>
+      startQuiz({ title, practice: true, sectionId, exitHash: "#/practice" });
+
+    render(
+      pageHeader({ title: data.title, backLabel: T.backMenu, info: T.practiceCounts(data.questions.length) }),
+      h("p", {}, data.description),
+      h(
+        "p",
+        { class: "practice-top" },
+        h("button", { class: "btn primary big", type: "button", onclick: () => start(data.title, null) }, T.practiceAll),
+        h("a", { class: "btn", href: "#/certifications" }, T.practiceAboutExam)
+      ),
+      data.sections.map((section) => {
+        const count = data.questions.filter((q) => q.section === section.id).length;
+        return h(
+          "section",
+          { class: "card practice-section" },
+          h("h2", {}, section.name),
+          h("p", { class: "sub" }, section.description),
+          h("button", { class: "btn", type: "button", onclick: () => start(section.name, section.id) }, T.practiceStart(count))
+        );
+      }),
+      h(
+        "section",
+        { class: "notice" },
+        h("h2", { class: "notice-title" }, T.practiceNotesHead),
+        h("ul", {}, data.notes.map((text) => h("li", {}, text)))
+      ),
+      h(
+        "section",
+        { class: "card" },
+        h("h2", {}, T.practiceLinksHead),
+        h("ul", {}, data.links.map((link) => h("li", {}, externalLink(link.url, link.name))))
       )
     );
   }
@@ -1016,6 +1095,8 @@
         return renderQuizSetup();
       case "certifications":
         return renderCertifications();
+      case "practice":
+        return renderPractice();
       case "websites":
         return renderWebsites();
       default:

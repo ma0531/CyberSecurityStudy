@@ -1,5 +1,5 @@
 {
-  "description": "An overview of the main security-related certifications, with how to take them, basic exam facts, and how to apply. Difficulty is shown by the number of ☆: the more stars, the harder (a rough guide). The content was checked against the official sites in November 2026. Exam times, numbers of questions, passing lines and fees can change with the period or year, so always check the latest information on the official site before you apply.",
+  "description": "An overview of the main security-related certifications, with how to take them, basic exam facts, and how to apply. Difficulty is shown by the number of ☆: the more stars, the harder (a rough guide). The content was checked against the official sites in November 2026 (December 2026 for the personal information protection certification). Exam times, numbers of questions, passing lines and fees can change with the period or year, so always check the latest information on the official site before you apply.",
   "cbt_note": "CBT (computer-based testing) is a way of taking an exam in which you answer questions shown on a computer screen using the mouse and keyboard. No paper answer sheets are used. For many exams you choose and book the test center and the date and time yourself, and can take the exam at any time of year.",
   "categories": [
     {
@@ -100,6 +100,40 @@
             "After passing, apply to IPA for registration to be able to use the title (registration takes place twice a year)"
           ],
           "official_url": "https://www.ipa.go.jp/shiken/kubun/sc.html"
+        }
+      ]
+    },
+    {
+      "name": "Japan (certifications from private organizations)",
+      "items": [
+        {
+          "name": "Certified Personal Information Protection Specialist (Kojin Joho Hogoshi)",
+          "summary": "A Japanese private certification of understanding of the Act on the Protection of Personal Information and the My Number Act, and of the knowledge needed to manage personal information safely. It is certified by the All Japan Information Learning Promotion Association. (The English name is a translation for this site.)",
+          "target": "People who handle the personal information of customers or employees, such as staff in general affairs, HR and sales, and personal information managers.",
+          "format": "Multiple choice (answer sheets at public venues; on a computer for CBT and online)",
+          "difficulty": 2,
+          "spec": [
+            "Exam time: 150 minutes",
+            "Number of questions: 100 (50 each in Parts I and II)",
+            "Passing line: 70% or more correct in each of Parts I and II (may be adjusted according to the difficulty of the questions)",
+            "Exam fee: 14,300 yen for general applicants (tax included, from the March 2027 exam). Discounted to 11,440 yen for those aged 22 or under and 12,870 yen for retakes"
+          ],
+          "exam_method": [
+            "You can choose from three ways: (1) public venues around Japan (answer sheet), (2) CBT on a computer at a test center (a venue fee of 1,500 yen is added), or (3) online IBT at home or elsewhere (3,000 yen is added for return shipping of a 360-degree camera on loan).",
+            "The exam is held about four times a year. The 2027 dates are planned for March 14, June 27, September 19 and December 19. CBT may be held on different dates and times.",
+            "Part I is \"Understanding the Act on the Protection of Personal Information and the My Number Act\" and Part II is \"Measures for protecting personal information, and information security\". The standard must be met in both.",
+            "According to the official site, the average pass rate to date is 41.5%.",
+            "The certification card for successful candidates is valid for two years and can be renewed. The certification itself does not lapse when the card expires."
+          ],
+          "how_to_apply": [
+            "Check the exam date and application deadline on the official site (for the March 14, 2027 exam, the deadline is January 28, 2027)",
+            "From the application section of the official site, choose a public venue, CBT or online IBT and apply (applications cannot be cancelled)",
+            "Pay the exam fee",
+            "Check the admission ticket, which arrives at least 10 days before the exam. For a public venue, attach a photo (4 cm x 3 cm) and bring it with you"
+          ],
+          "official_url": "https://www.joho-gakushu.or.jp/piip/",
+          "apply_url": "https://www.joho-gakushu.or.jp/piip/index.php#moushikomi",
+          "practice": "privacy"
         }
       ]
     },

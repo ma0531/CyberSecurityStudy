@@ -1,6 +1,6 @@
 // tools/build_site.py が data/ から自動生成しています。直接編集しないでください。
 window.CYBER_DATA = {
- "updated": "2026-11-29",
+ "updated": "2026-12-30",
  "lessons": {
   "beginner": {
    "level": "beginner",
@@ -4791,7 +4791,7 @@ window.CYBER_DATA = {
   ]
  },
  "certifications": {
-  "description": "An overview of the main security-related certifications, with how to take them, basic exam facts, and how to apply. Difficulty is shown by the number of ☆: the more stars, the harder (a rough guide). The content was checked against the official sites in November 2026. Exam times, numbers of questions, passing lines and fees can change with the period or year, so always check the latest information on the official site before you apply.",
+  "description": "An overview of the main security-related certifications, with how to take them, basic exam facts, and how to apply. Difficulty is shown by the number of ☆: the more stars, the harder (a rough guide). The content was checked against the official sites in November 2026 (December 2026 for the personal information protection certification). Exam times, numbers of questions, passing lines and fees can change with the period or year, so always check the latest information on the official site before you apply.",
   "cbt_note": "CBT (computer-based testing) is a way of taking an exam in which you answer questions shown on a computer screen using the mouse and keyboard. No paper answer sheets are used. For many exams you choose and book the test center and the date and time yourself, and can take the exam at any time of year.",
   "categories": [
    {
@@ -4896,6 +4896,40 @@ window.CYBER_DATA = {
     ]
    },
    {
+    "name": "Japan (certifications from private organizations)",
+    "items": [
+     {
+      "name": "Certified Personal Information Protection Specialist (Kojin Joho Hogoshi)",
+      "summary": "A Japanese private certification of understanding of the Act on the Protection of Personal Information and the My Number Act, and of the knowledge needed to manage personal information safely. It is certified by the All Japan Information Learning Promotion Association. (The English name is a translation for this site.)",
+      "target": "People who handle the personal information of customers or employees, such as staff in general affairs, HR and sales, and personal information managers.",
+      "format": "Multiple choice (answer sheets at public venues; on a computer for CBT and online)",
+      "difficulty": 2,
+      "spec": [
+       "Exam time: 150 minutes",
+       "Number of questions: 100 (50 each in Parts I and II)",
+       "Passing line: 70% or more correct in each of Parts I and II (may be adjusted according to the difficulty of the questions)",
+       "Exam fee: 14,300 yen for general applicants (tax included, from the March 2027 exam). Discounted to 11,440 yen for those aged 22 or under and 12,870 yen for retakes"
+      ],
+      "exam_method": [
+       "You can choose from three ways: (1) public venues around Japan (answer sheet), (2) CBT on a computer at a test center (a venue fee of 1,500 yen is added), or (3) online IBT at home or elsewhere (3,000 yen is added for return shipping of a 360-degree camera on loan).",
+       "The exam is held about four times a year. The 2027 dates are planned for March 14, June 27, September 19 and December 19. CBT may be held on different dates and times.",
+       "Part I is \"Understanding the Act on the Protection of Personal Information and the My Number Act\" and Part II is \"Measures for protecting personal information, and information security\". The standard must be met in both.",
+       "According to the official site, the average pass rate to date is 41.5%.",
+       "The certification card for successful candidates is valid for two years and can be renewed. The certification itself does not lapse when the card expires."
+      ],
+      "how_to_apply": [
+       "Check the exam date and application deadline on the official site (for the March 14, 2027 exam, the deadline is January 28, 2027)",
+       "From the application section of the official site, choose a public venue, CBT or online IBT and apply (applications cannot be cancelled)",
+       "Pay the exam fee",
+       "Check the admission ticket, which arrives at least 10 days before the exam. For a public venue, attach a photo (4 cm x 3 cm) and bring it with you"
+      ],
+      "official_url": "https://www.joho-gakushu.or.jp/piip/",
+      "apply_url": "https://www.joho-gakushu.or.jp/piip/index.php#moushikomi",
+      "practice": "privacy"
+     }
+    ]
+   },
+   {
     "name": "International (certifications from private organizations)",
     "items": [
      {
@@ -4949,6 +4983,524 @@ window.CYBER_DATA = {
       "apply_url": "https://www.isc2.org/register-for-exam?exam=CISSP"
      }
     ]
+   }
+  ]
+ },
+ "practice": {
+  "title": "Personal Information Protection question set",
+  "description": "Original four-choice questions that follow the scope of the Certified Personal Information Protection Specialist exam (Parts I and II). No past or official sample questions are reproduced.",
+  "notes": [
+   "The questions are based on Japanese law in force as of December 2026 and on the guidelines of the Personal Information Protection Commission (PPC).",
+   "The amended Act on the Protection of Personal Information promulgated on July 17, 2026 takes effect, in principle, within two years of promulgation. It is not yet reflected in this question set.",
+   "This question set is for study and is not affiliated with the organization that runs the exam. For decisions at work, always check the law and the guidelines."
+  ],
+  "sections": [
+   {
+    "id": "P1",
+    "name": "Act on the Protection of Personal Information",
+    "description": "Part I. Definitions, rules for acquiring, using and providing information, responding to leaks, requests from individuals and so on"
+   },
+   {
+    "id": "P2",
+    "name": "My Number Act",
+    "description": "Part I. When an Individual Number may be used, limits on providing it, identity verification, disposal, Corporate Numbers and so on"
+   },
+   {
+    "id": "P3",
+    "name": "Protective measures and information security",
+    "description": "Part II. Organizational, human, physical and technical security control measures, defenses against threats and so on"
+   }
+  ],
+  "links": [
+   {
+    "name": "PPC: laws and guidelines (Japanese)",
+    "url": "https://www.ppc.go.jp/personalinfo/legal/"
+   },
+   {
+    "name": "PPC: the 2026 amendment of the Act (Japanese)",
+    "url": "https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/"
+   },
+   {
+    "name": "Official exam site (Japanese)",
+    "url": "https://www.joho-gakushu.or.jp/piip/"
+   }
+  ],
+  "questions": [
+   {
+    "id": "PQ001",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which correctly describes \"personal information\" under Japan's Act on the Protection of Personal Information?",
+    "choices": [
+     "All information about deceased persons is included, even if it relates to nobody else",
+     "Publicly available information is never personal information",
+     "Information about a living individual that, for example, can identify a specific person",
+     "Information about a company itself, such as its sales, is included"
+    ],
+    "answer": 2,
+    "explanation": "Personal information is \"information about a living individual\". Public information is still personal information if it can identify a specific person. If information about a deceased person is also information about a living person, such as a surviving family member, it is treated as that living person's information."
+   },
+   {
+    "id": "PQ002",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which of these is an \"individual identification code\", designated by cabinet order as able to identify a specific person by itself?",
+    "choices": [
+     "A passport number",
+     "A company's main telephone number",
+     "A postal code",
+     "A product model number"
+    ],
+    "answer": 0,
+    "explanation": "Individual identification codes include codes that convert physical features such as a face or fingerprints for use on a computer, and numbers such as passport numbers, basic pension numbers, driver's license numbers and Individual Numbers."
+   },
+   {
+    "id": "PQ003",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which of these is \"special care-required personal information\"?",
+    "choices": [
+     "A name",
+     "An email address",
+     "The name of an employer",
+     "Medical history"
+    ],
+    "answer": 3,
+    "explanation": "Special care-required personal information needs particular care so that it does not lead to unfair discrimination or prejudice. It includes race, creed, social status, medical history, criminal record and the fact of having suffered damage from a crime."
+   },
+   {
+    "id": "PQ004",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "What is required, as a rule, to acquire special care-required personal information?",
+    "choices": [
+     "Reporting it within the company after acquiring it",
+     "Obtaining the individual's consent in advance",
+     "Obtaining permission from the Personal Information Protection Commission",
+     "Publishing the acquired information immediately"
+    ],
+    "answer": 1,
+    "explanation": "Except in cases such as those based on law, special care-required personal information must not be acquired without the individual's prior consent."
+   },
+   {
+    "id": "PQ005",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which is the most appropriate way to specify the purpose of using personal information?",
+    "choices": [
+     "Writing only \"for our business activities\" is sufficient",
+     "Specify it concretely enough that the individual can reasonably expect how the information will be used",
+     "The purpose can be decided after the information has been used",
+     "Once decided, the purpose can never be changed"
+    ],
+    "answer": 1,
+    "explanation": "The purpose must be specified as far as possible. Abstract wording such as \"for our business activities\" does not count as specifying it. It can be changed within a range reasonably recognized as related to the original purpose."
+   },
+   {
+    "id": "PQ006",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "What is required, as a rule, to handle personal information beyond what is needed to achieve the specified purpose?",
+    "choices": [
+     "Approval at an internal meeting is enough",
+     "It is enough to notify the individual after the use",
+     "Conducting an anonymous survey",
+     "Obtaining the individual's consent in advance"
+    ],
+    "answer": 3,
+    "explanation": "Use beyond the purpose requires, as a rule, the individual's prior consent. Exceptions include cases based on law, and cases where it is needed to protect a person's life, body or property and consent is difficult to obtain."
+   },
+   {
+    "id": "PQ007",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "What is required, as a rule, when you acquire personal information written on a document, such as an application form, directly from the individual?",
+    "choices": [
+     "Clearly indicating the purpose of use to the individual in advance",
+     "Publishing the purpose of use within one year of acquisition",
+     "Stating the purpose of use only if the individual asks",
+     "Notifying the police that you acquired it"
+    ],
+    "answer": 0,
+    "explanation": "When information is acquired directly from the individual in writing (including web entry forms), the purpose of use must be clearly indicated in advance. Urgent need to protect someone's life and the like is an exception."
+   },
+   {
+    "id": "PQ008",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which is the correct principle for providing personal data to a third party?",
+    "choices": [
+     "Consent is not needed if the recipient is a company in Japan",
+     "Providing it to group companies is always free of restrictions",
+     "The individual's consent must be obtained in advance",
+     "Consent is not needed if it is provided free of charge"
+    ],
+    "answer": 2,
+    "explanation": "Providing personal data to a third party requires, as a rule, the individual's prior consent. A group company that is a separate legal entity is a third party (entrustment, business succession and joint use that meets the conditions are not treated as provision to a \"third party\")."
+   },
+   {
+    "id": "PQ009",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which of these may not be provided to a third party through the opt-out procedure?",
+    "choices": [
+     "A list containing only names",
+     "A list of addresses",
+     "Special care-required personal information",
+     "A list of telephone numbers"
+    ],
+    "answer": 2,
+    "explanation": "Special care-required personal information cannot be provided through opt-out (a procedure for providing data without consent on condition that provision stops at the individual's request). Neither can personal data that was acquired improperly, or data that was itself received through opt-out."
+   },
+   {
+    "id": "PQ010",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "When you entrust the entry of personal data to an outside company, which is a correct duty of the entrusting business?",
+    "choices": [
+     "Exercising necessary and appropriate supervision over the contractor",
+     "Doing nothing, because the contractor takes all responsibility after entrustment",
+     "Signing employment contracts directly with all of the contractor's staff",
+     "Always obtaining the consent of every individual to the entrustment"
+    ],
+    "answer": 0,
+    "explanation": "Provision that accompanies entrustment is not provision to a \"third party\", so consent is not needed, but the entrusting business has a duty to supervise the contractor: choosing an appropriate contractor, signing a contract, and keeping track of how the data is handled."
+   },
+   {
+    "id": "PQ011",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which leak of personal data must be reported to the Personal Information Protection Commission regardless of how many individuals are affected?",
+    "choices": [
+     "Telling someone in another department a name verbally within the company",
+     "Sending an already published company brochure twice by mistake",
+     "The release of a file containing only statistical information",
+     "A leak caused by unauthorized access"
+    ],
+    "answer": 3,
+    "explanation": "Reporting is required for leaks that (1) include special care-required personal information, (2) may cause financial damage, (3) may have been carried out for an improper purpose (such as unauthorized access), or (4) affect more than 1,000 individuals. Cases (1) to (3) apply regardless of the number."
+   },
+   {
+    "id": "PQ012",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "What is the guideline for when to submit the \"preliminary report\" after learning of a leak that must be reported?",
+    "choices": [
+     "Exactly one year after learning of it",
+     "Within roughly 3 to 5 days of learning of it",
+     "After the whole investigation into the cause has finished",
+     "At the next announcement of financial results"
+    ],
+    "answer": 1,
+    "explanation": "The preliminary report is made promptly after learning of the incident. The guideline is roughly 3 to 5 days. Even if the cause is still unknown, you report what you know at that point."
+   },
+   {
+    "id": "PQ013",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "After learning of a leak of personal data caused by unauthorized access, what is the deadline for the \"final report\"?",
+    "choices": [
+     "Within 7 days of learning of it",
+     "Within 60 days of learning of it",
+     "Within 180 days of learning of it",
+     "There is no deadline"
+    ],
+    "answer": 1,
+    "explanation": "The final report is due, as a rule, within 30 days of learning of the incident. For leaks that may have been carried out for an improper purpose (such as unauthorized access), it is within 60 days."
+   },
+   {
+    "id": "PQ014",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "When an individual requests disclosure of retained personal data, which is correct about the method of disclosure?",
+    "choices": [
+     "Always tell them verbally at the business's counter",
+     "The business can refuse freely without giving a reason",
+     "Only data acquired within the past month can be disclosed",
+     "As a rule, disclose it by the method the individual requested, such as providing an electronic record or a written document"
+    ],
+    "answer": 3,
+    "explanation": "The individual can specify a method such as an electronic record or a written document. If that method is difficult, disclosure is made in writing. There are also cases where disclosure may be withheld, such as when it could harm the rights or interests of the individual or a third party."
+   },
+   {
+    "id": "PQ015",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which correctly describes \"pseudonymously processed information\" and \"anonymously processed information\"?",
+    "choices": [
+     "The former is processed so that a person cannot be identified unless it is matched with other information; the latter so that a person cannot be identified and the original information cannot be restored",
+     "Both are the same: information in which only the name has been encrypted",
+     "Pseudonymously processed information can be freely sold to anyone",
+     "Anonymously processed information is meant to be restored to the original personal information for use"
+    ],
+    "answer": 0,
+    "explanation": "Pseudonymously processed information is mainly for analysis inside a business, and providing it to third parties is prohibited as a rule. Anonymously processed information can be provided to third parties without consent if duties such as public announcement are observed."
+   },
+   {
+    "id": "PQ016",
+    "section": "P1",
+    "type": "multiple_choice",
+    "question": "Which is correct about \"personally referable information\", such as website browsing history, which cannot identify a specific person by itself?",
+    "choices": [
+     "Because it is not personal information, it can be provided freely in any case",
+     "It is another name for special care-required personal information",
+     "If the recipient is expected to acquire it as personal data, it must not, as a rule, be provided without confirming that the individual's consent has been obtained",
+     "It refers to information about companies"
+    ],
+    "answer": 2,
+    "explanation": "Browsing history collected through cookies and the like may not identify a person on the provider's side, but can become personal data when the recipient links it to information it holds. That is why you must confirm that the recipient has the individual's consent."
+   },
+   {
+    "id": "PQ017",
+    "section": "P2",
+    "type": "multiple_choice",
+    "question": "In which case may a private company use its employees' Individual Numbers (My Number)?",
+    "choices": [
+     "Managing attendance, in place of an employee number",
+     "Managing participants in company events",
+     "Tax and social insurance procedures set by law, such as preparing withholding tax slips",
+     "Adding up sales results"
+    ],
+    "answer": 2,
+    "explanation": "Individual Numbers can be used only for the purposes set by the My Number Act, such as social security, tax and disaster response. They cannot be used in place of employee numbers."
+   },
+   {
+    "id": "PQ018",
+    "section": "P2",
+    "type": "multiple_choice",
+    "question": "Which is correct about using an Individual Number beyond its purpose when the individual has consented?",
+    "choices": [
+     "Apart from the exceptions allowed by the My Number Act, it must not be used even with consent",
+     "It can be used freely if the individual consents",
+     "It can be used for sales activities if consent is obtained in writing",
+     "If it is only used inside the company, not even consent is needed"
+    ],
+    "answer": 0,
+    "explanation": "Unlike the Act on the Protection of Personal Information, the My Number Act does not, as a rule, allow use beyond the set scope even with the individual's consent. This is a major difference between the two laws."
+   },
+   {
+    "id": "PQ019",
+    "section": "P2",
+    "type": "multiple_choice",
+    "question": "What must a company do when it receives an Individual Number from an employee?",
+    "choices": [
+     "Interview all of the employee's family members",
+     "Post the Individual Number on the company notice board",
+     "Notify the police",
+     "Verify that the number is correct and that the person providing it is its rightful holder (identity verification)"
+    ],
+    "answer": 3,
+    "explanation": "To prevent impersonation, the My Number Act requires checking both the number and the person's identity. With an Individual Number Card, one card is enough for both."
+   },
+   {
+    "id": "PQ020",
+    "section": "P2",
+    "type": "multiple_choice",
+    "question": "The work requiring an Individual Number is finished, and the legal retention period for the documents has also passed. What is the correct way to handle the number?",
+    "choices": [
+     "Keep it as it is because it may be used in the future",
+     "Dispose of or delete it as soon as possible, in a way that cannot be restored",
+     "Use it for another purpose with the individual's consent",
+     "Transfer it to an affiliated company"
+    ],
+    "answer": 1,
+    "explanation": "An Individual Number that is no longer needed and whose retention period has passed must be disposed of or deleted as soon as possible. If the number is masked or deleted so that it cannot be restored, the rest of the document can still be kept."
+   },
+   {
+    "id": "PQ021",
+    "section": "P2",
+    "type": "multiple_choice",
+    "question": "A company entrusted with work involving Individual Numbers wants to subcontract it to another company. Which condition is correct?",
+    "choices": [
+     "Telling them the subcontractor's name after the work is finished",
+     "Obtaining permission from the original entrusting party",
+     "There are no particular conditions",
+     "Subcontracting is completely prohibited in every case"
+    ],
+    "answer": 1,
+    "explanation": "Under the My Number Act, subcontracting requires the permission of the original entrusting party. Subcontracting further down the chain also requires the original party's permission."
+   },
+   {
+    "id": "PQ022",
+    "section": "P2",
+    "type": "multiple_choice",
+    "question": "Which correctly describes a \"Corporate Number\"?",
+    "choices": [
+     "Like an Individual Number, its use is strictly limited",
+     "A 12-digit number given to the company president personally",
+     "A number that must not be told to business partners",
+     "A 13-digit number held by companies and other corporations, which is published and can be freely used by anyone"
+    ],
+    "answer": 3,
+    "explanation": "A Corporate Number has 13 digits, is published on the National Tax Agency's site and has no limits on its use. An Individual Number (12 digits) is strictly limited in use and is handled very differently."
+   },
+   {
+    "id": "PQ023",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "Which of these is an \"organizational security control measure\"?",
+    "choices": [
+     "Appointing a person responsible for handling personal data and setting up a reporting structure for leaks",
+     "Encrypting the data on a server",
+     "Locking the document storage cabinet",
+     "Training employees"
+    ],
+    "answer": 0,
+    "explanation": "Organizational measures include setting up a structure, operating according to the rules, checking how data is handled, preparing to respond to leaks, and reviewing. Encryption is technical, locking is physical and training is human."
+   },
+   {
+    "id": "PQ024",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "Which of these is a \"human security control measure\"?",
+    "choices": [
+     "Installing a firewall",
+     "Installing surveillance cameras",
+     "Giving workers regular education and training on handling personal data",
+     "Keeping a register of how personal data is handled"
+    ],
+    "answer": 2,
+    "explanation": "Human measures include educating workers and including confidentiality matters in the work rules. \"Workers\" covers not only full-time employees but also part-timers, dispatched staff and directors."
+   },
+   {
+    "id": "PQ025",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "Which of these is a \"physical security control measure\"?",
+    "choices": [
+     "Checking the IDs of people who access a system",
+     "Writing rules for handling personal data",
+     "Controlling entry to areas where personal data is handled and preventing theft of documents and equipment",
+     "Having people submit a written confidentiality pledge"
+    ],
+    "answer": 2,
+    "explanation": "Physical measures include managing the areas where data is handled, preventing theft of equipment and electronic media, preventing leaks while carrying them, and deleting data and disposing of equipment."
+   },
+   {
+    "id": "PQ026",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "Which of these is a \"technical security control measure\"?",
+    "choices": [
+     "Limiting the range of personal data each person in charge can access, and preventing unauthorized access from outside",
+     "Appointing a person responsible for personal information",
+     "Having visitors wear entry passes",
+     "Shredding documents"
+    ],
+    "answer": 0,
+    "explanation": "Technical measures are access control, identification and authentication of people who access data, prevention of unauthorized access from outside, and prevention of leaks when information systems are used."
+   },
+   {
+    "id": "PQ027",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate way to dispose of a PC containing personal data?",
+    "choices": [
+     "Move the files to the recycle bin and empty it",
+     "Throw it away as it is, because it cannot be read unless it is turned on",
+     "Change the password and sell it second-hand",
+     "Erase the data with dedicated software or physically destroy the storage device, and keep a record of the disposal"
+    ],
+    "answer": 3,
+    "explanation": "Data may still be recoverable after merely emptying the recycle bin or doing an ordinary format. Erase it in a way that cannot be restored, and if you entrust disposal to a contractor, confirm it with a certificate or the like."
+   },
+   {
+    "id": "PQ028",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "Which pair of measures prevents personal information from being seen on desk documents or a screen when you leave your seat?",
+    "choices": [
+     "Firewall and VPN",
+     "Clear desk and clear screen",
+     "Backup and UPS",
+     "SPF and DKIM"
+    ],
+    "answer": 1,
+    "explanation": "Clear desk means not leaving documents or media on the desk. Clear screen means locking the screen when you leave, for example, so that its contents cannot be seen."
+   },
+   {
+    "id": "PQ029",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "What do you call entering a room where personal data is handled by following an authorized person in without being authenticated?",
+    "choices": [
+     "Email spoofing",
+     "Tailgating",
+     "Brute-force attack",
+     "Trashing (dumpster diving)"
+    ],
+    "answer": 1,
+    "explanation": "Tailgating leaves no entry record and can let intruders in. It is prevented by strictly authenticating one person at a time, gates that let only one person through, anti-passback and so on."
+   },
+   {
+    "id": "PQ030",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate first step for finding risks in how personal data is handled?",
+    "choices": [
+     "Buy expensive security products",
+     "Dispose of all personal information immediately",
+     "Wait and see until an incident happens",
+     "Identify the personal information the organization holds and list it in a register"
+    ],
+    "answer": 3,
+    "explanation": "Without knowing where, what kind and how much personal information you have, you can neither analyze risks nor take measures. Identify risks along the flow from acquisition to disposal."
+   },
+   {
+    "id": "PQ031",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate measure against employees improperly taking personal data out?",
+    "choices": [
+     "Keep access rights to the minimum necessary, and record and regularly check operation logs",
+     "Take no measures, because employees are trusted",
+     "Have everyone use the same ID",
+     "Allow free use of USB memory sticks"
+    ],
+    "answer": 0,
+    "explanation": "Effective measures against insider wrongdoing include minimizing rights, collecting and monitoring logs, restricting storage media, and deterrence by letting people know they are monitored. With a shared ID, you cannot tell who did what."
+   },
+   {
+    "id": "PQ032",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "You sent an email newsletter to 1,200 customers with everyone's address in the CC field by mistake. What is the most appropriate response?",
+    "choices": [
+     "Do nothing, because the recipients may not notice",
+     "Delete the sent email from your own screen and leave it at that",
+     "Report it at once to the person responsible in the company, check the extent of the impact, report to the Personal Information Protection Commission and notify the individuals",
+     "Send an apology email with everyone in the CC field again"
+    ],
+    "answer": 2,
+    "explanation": "A leak of personal data affecting more than 1,000 individuals must be reported, and the individuals notified. Report internally first and stop the damage from spreading. For bulk mail, use BCC or a mailing system and have more than one person check before sending."
+   },
+   {
+    "id": "PQ033",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate measure against leaks of personal data when taking a laptop outside the company?",
+    "choices": [
+     "Attach a note with the password so that it is easy to find",
+     "Leave the screen lock turned off",
+     "Encrypt the whole storage device, record that it was taken out, and include only the data needed",
+     "Include all customers' data just in case"
+    ],
+    "answer": 2,
+    "explanation": "With encryption, the contents are hard to read even if the laptop is lost or stolen. Personal data protected by advanced encryption or other measures needed to protect individuals' rights and interests is excluded from the leak reporting requirement."
+   },
+   {
+    "id": "PQ034",
+    "section": "P3",
+    "type": "multiple_choice",
+    "question": "Which best describes an \"audit\" carried out to keep improving the protection of personal information?",
+    "choices": [
+     "Someone independent of the audited department checks whether operations follow the rules, leading to improvements",
+     "It is carried out only to find and punish employees who caused problems",
+     "Once it has been done, it never needs to be done again",
+     "The person in charge in the audited department checks only their own work"
+    ],
+    "answer": 0,
+    "explanation": "To be fair, an audit is carried out by someone independent of the department being audited. It corresponds to Check in Plan-Do-Check-Act, and its results lead to a review."
    }
   ]
  }
