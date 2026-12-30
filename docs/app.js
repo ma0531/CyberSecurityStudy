@@ -16,8 +16,8 @@
   // 文字を足すときは、ja と en の両方に同じキーで書く。数字などが入る文は関数にする
   const TEXT = {
     ja: {
-      brand: "サイバーセキュリティ学習",
-      pageTitle: "サイバーセキュリティ学習",
+      brand: "個人情報保護士資格も学習できるサイバーセキュリティ学習",
+      pageTitle: "個人情報保護士資格も学習できるサイバーセキュリティ学習",
       pageDescription: "初級・中級・上級・超級のレッスンと4択クイズで、サイバーセキュリティを段階的に学べる学習サイトです。",
       navLessons: "レッスン",
       navQuiz: "クイズ",
@@ -141,8 +141,8 @@
       otherSites: ["AIサイト検索ガイド", "Word、Excelスキル向上道場"],
     },
     en: {
-      brand: "Cybersecurity Study",
-      pageTitle: "Cybersecurity Study",
+      brand: "Cybersecurity Study with Personal Information Protection Certification",
+      pageTitle: "Cybersecurity Study with Personal Information Protection Certification",
       pageDescription: "A study site for learning cybersecurity step by step, with beginner, intermediate, advanced and expert lessons and four-choice quizzes.",
       navLessons: "Lessons",
       navQuiz: "Quiz",

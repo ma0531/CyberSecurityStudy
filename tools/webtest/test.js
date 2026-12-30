@@ -118,6 +118,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check("ホームの文言（入口カードと案内）",
     (await hasText("初級、中級、上級、超級、個人情報保護士")) && (await hasText("初級から超級、個人情報保護士の問題から出題")) &&
     (await hasText("関連する資格一覧と受験方法と申し込みサイト")) && (await hasText("「資格一覧」で")));
+  const brand = await page.$eval(".brand", (el) => el.textContent);
+  check("サイトのタイトル（タブと左上）", brand === "個人情報保護士資格も学習できるサイバーセキュリティ学習" && (await page.title()) === brand, brand);
   const cards = await page.$$eval(".entry-card strong", (els) => els.map((e) => e.textContent));
   check("入口カードは3枚", cards.join(",") === "レッスンで学ぶ,クイズに挑戦,資格一覧", cards.join(","));
   const quickText = await page.$eval(".quick-card", (el) => el.textContent);
@@ -212,7 +214,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.waitForFunction(() => document.documentElement.lang === "en" && document.querySelector("#view h1"));
   await wait(300);
   check("English を押すと英語になり、見ていた画面のまま切り替わる",
-    (await hash()) === "#/certifications" && (await hasText("Certifications")) && (await page.title()) === "Cybersecurity Study");
+    (await hash()) === "#/certifications" && (await hasText("Certifications")) && (await page.title()) === "Cybersecurity Study with Personal Information Protection Certification");
   check("英語が選択中になる", (await page.$eval(".lang-switch button.active", (b) => b.textContent)) === "English");
 
   // 画面に日本語の文字が残っていないか（言語ボタンの「日本語」は除く）
@@ -266,7 +268,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await clickText(".lang-switch button", "日本語");
   await page.waitForFunction(() => document.documentElement.lang === "ja" && document.querySelector("#view h1"));
   await wait(300);
-  check("日本語を押すと日本語に戻る", (await hasText("今日から始める")) && (await page.title()) === "サイバーセキュリティ学習");
+  check("日本語を押すと日本語に戻る", (await hasText("今日から始める")) && (await page.title()) === "個人情報保護士資格も学習できるサイバーセキュリティ学習");
 
   check("JavaScript エラーなし", errors.length === 0, errors.join(" | "));
 
