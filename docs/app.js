@@ -41,7 +41,6 @@
       entryLessons: ["レッスンで学ぶ", "初級、中級、上級、超級、個人情報保護士"],
       entryQuiz: ["クイズに挑戦", "初級から超級、個人情報保護士の問題から出題"],
       entryCerts: ["資格一覧", "関連する資格一覧と受験方法と申し込みサイト"],
-      entryPractice: ["個人情報保護士", "個人情報保護法・マイナンバー法・安全管理のレッスンと問題"],
       quickTitle: "確認クイズ",
       quickSub: "学んだことを、1問でおさらいしましょう。",
       quickNext: "別の問題",
@@ -167,7 +166,6 @@
       entryLessons: ["Learn with lessons", "Beginner, Intermediate, Advanced, Expert, Personal information"],
       entryQuiz: ["Take a quiz", "Questions from beginner to expert, and on personal information"],
       entryCerts: ["Certifications", "Related certifications, how to take them, and where to apply"],
-      entryPractice: ["Personal information", "Lessons and questions on privacy law, My Number and security control"],
       quickTitle: "Quick quiz",
       quickSub: "Review what you have learned with one question.",
       quickNext: "Another question",
@@ -515,7 +513,7 @@
           h("figcaption", { class: "hero-caption" }, T.heroCaption)
         )
       ),
-      // 入口（4つのカード）
+      // 入口（3つのカード）
       h(
         "section",
         { class: "section", id: "entries" },
@@ -527,8 +525,7 @@
           { class: "entry-grid" },
           entryCard("01 / LESSON", "#/lessons/beginner", T.entryLessons),
           entryCard("02 / QUIZ", "#/quiz", T.entryQuiz),
-          entryCard("03 / CERTIFICATION", "#/certifications", T.entryCerts),
-          entryCard("04 / PRACTICE", "#/practice", T.entryPractice)
+          entryCard("03 / CERTIFICATION", "#/certifications", T.entryCerts)
         )
       ),
       // 確認クイズ（実際の問題を1問ずつ出題）

@@ -118,6 +118,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check("ホームの文言（入口カードと案内）",
     (await hasText("初級、中級、上級、超級、個人情報保護士")) && (await hasText("初級から超級、個人情報保護士の問題から出題")) &&
     (await hasText("関連する資格一覧と受験方法と申し込みサイト")) && (await hasText("「資格一覧」で")));
+  const cards = await page.$$eval(".entry-card strong", (els) => els.map((e) => e.textContent));
+  check("入口カードは3枚", cards.join(",") === "レッスンで学ぶ,クイズに挑戦,資格一覧", cards.join(","));
   const quickText = await page.$eval(".quick-card", (el) => el.textContent);
   check("確認クイズに問題が出る（null 表示なし）", quickText.length > 0 && !quickText.includes("null"));
   await page.$eval(".quick-choice", (el) => el.click());
