@@ -38,8 +38,8 @@
       heroCaption: "知ることが、守ることの第一歩。",
       entriesTitle: "まず始めたいことを選ぶ",
       entriesSub: "ちょっとした意識の変化が、日々のリスクを減らします。",
-      entryLessons: ["レッスンで学ぶ", "初級、中級、上級、超級"],
-      entryQuiz: ["クイズに挑戦", "初級から超級の問題から出題"],
+      entryLessons: ["レッスンで学ぶ", "初級、中級、上級、超級、個人情報保護士"],
+      entryQuiz: ["クイズに挑戦", "初級から超級、個人情報保護士の問題から出題"],
       entryCerts: ["資格一覧", "関連する資格一覧と受験方法と申し込みサイト"],
       entryPractice: ["個人情報保護士", "個人情報保護法・マイナンバー法・安全管理のレッスンと問題"],
       quickTitle: "確認クイズ",
@@ -49,7 +49,7 @@
       guideSteps: [
         "「レッスンで学ぶ」で、初級から順番に知識を読みましょう。",
         "各レッスンの最後にある「このレッスンの問題を解く」で、理解を確認します。",
-        "「クイズに挑戦」では、初級から超級までの問題からランダムに出題されます。",
+        "「クイズに挑戦」では、初級から超級までと、個人情報保護士の問題からランダムに出題されます。",
         "「資格一覧」で、関連する資格の内容と受験方法、申し込みサイトを確認できます。",
         "「おすすめWebサイト」で、最新の攻撃手口や注意喚起をチェックしましょう。",
       ],
@@ -72,9 +72,9 @@
       lessonQuizButton: (n) => `このレッスンの問題を解く（${n} 問）`,
       // クイズ
       quizSetupTitle: "クイズに挑戦",
-      allLevelsRandom: "全レベルからランダム",
-      allLevels: "全レベル",
-      levelLegend: "出題するレベル",
+      allLevelsRandom: "すべての問題からランダム",
+      allLevels: "すべての問題",
+      levelLegend: "出題する範囲",
       levelOption: (name, n) => `${name}（${n} 問）`,
       countLegend: "出題数",
       countAll: "全問",
@@ -164,8 +164,8 @@
       heroCaption: "Knowing is the first step to protecting.",
       entriesTitle: "Choose where to start",
       entriesSub: "A small change in awareness reduces your everyday risks.",
-      entryLessons: ["Learn with lessons", "Beginner, Intermediate, Advanced, Expert"],
-      entryQuiz: ["Take a quiz", "Questions from beginner to expert"],
+      entryLessons: ["Learn with lessons", "Beginner, Intermediate, Advanced, Expert, Personal information"],
+      entryQuiz: ["Take a quiz", "Questions from beginner to expert, and on personal information"],
       entryCerts: ["Certifications", "Related certifications, how to take them, and where to apply"],
       entryPractice: ["Personal information", "Lessons and questions on privacy law, My Number and security control"],
       quickTitle: "Quick quiz",
@@ -175,7 +175,7 @@
       guideSteps: [
         "In \"Learn with lessons\", read the lessons in order, starting from the beginner level.",
         "Check your understanding with \"Take this lesson's quiz\" at the end of each lesson.",
-        "\"Take a quiz\" gives you random questions from the beginner to the expert level.",
+        "\"Take a quiz\" gives you random questions from the beginner to the expert level, and on personal information.",
         "In \"Certifications\", you can check related certifications, how to take them, and where to apply.",
         "In \"Recommended Websites\", check the latest attack methods and security alerts.",
       ],
@@ -198,9 +198,9 @@
       lessonQuizButton: (n) => `Take this lesson's quiz (${n} questions)`,
       // クイズ
       quizSetupTitle: "Take a quiz",
-      allLevelsRandom: "Random from all levels",
-      allLevels: "All levels",
-      levelLegend: "Level",
+      allLevelsRandom: "Random from all questions",
+      allLevels: "All questions",
+      levelLegend: "Range",
       levelOption: (name, n) => `${name} (${n} questions)`,
       countLegend: "Number of questions",
       countAll: "All",
@@ -275,7 +275,8 @@
 
   // ---- 定数（main.py / data_loader.py と同じ値） ----
   const LEVELS = T.levels;
-  const ALL_LEVELS = "all";        // 「全レベルから出題」を表す特別なキー
+  const ALL_LEVELS = "all";        // 「すべての問題から出題」を表す特別なキー（個人情報保護士も含む）
+  const PRIVACY = "privacy";       // 「個人情報保護士の問題から出題」を表す特別なキー
   const QUIZ_COUNTS = [10, 20, 50, null]; // null は「全問」
   // フッターに載せる、作成者のほかのサイト（表示名は TEXT の otherSites）
   const OTHER_SITE_URLS = [
@@ -313,13 +314,14 @@
     };
   }
 
-  // 個人情報保護士の問題を作る。分野（sectionId）やレッスン（lessonId）で絞れる。どちらも省くと全分野から出題する
+  // 個人情報保護士の問題を集める。分野（sectionId）やレッスン（lessonId）で絞れる。どちらも省くと全分野から出題する
   // sectionName は分野の表示に使う
-  function buildPractice(sectionId, lessonId) {
+  function practiceQuestions(sectionId, lessonId) {
     const { sections, questions } = DATA.practice;
     const names = Object.fromEntries(sections.map((s) => [s.id, s.name]));
-    return shuffle(questions.filter((q) => (!sectionId || q.section === sectionId) && (!lessonId || q.lesson_id === lessonId)))
-      .map((q) => shuffleChoices({ ...q, sectionName: names[q.section] }));
+    return questions
+      .filter((q) => (!sectionId || q.section === sectionId) && (!lessonId || q.lesson_id === lessonId))
+      .map((q) => ({ ...q, sectionName: names[q.section] }));
   }
 
   // 問題の上に出す目印（問題集は分野名、それ以外はレベル名）と、問題の ID
@@ -327,11 +329,20 @@
     return `${T.levelTag(q.sectionName || LEVELS[q.level])} ${q.id}`;
   }
 
-  // 出題する問題を作る。レッスン指定・出題数の上限に対応する
-  function buildQuiz(level, lessonId, count) {
+  // すべての問題（レベル別と個人情報保護士）を集める
+  function allQuestions() {
+    return Object.keys(LEVELS)
+      .flatMap((lv) => DATA.questions[lv].map((q) => ({ ...q, level: lv })))
+      .concat(practiceQuestions());
+  }
+
+  // 出題する問題を作る。レッスン指定・分野指定（個人情報保護士のみ）・出題数の上限に対応する
+  function buildQuiz({ level, lessonId, sectionId, count }) {
     let questions;
     if (level === ALL_LEVELS) {
-      questions = Object.keys(LEVELS).flatMap((lv) => DATA.questions[lv].map((q) => ({ ...q, level: lv })));
+      questions = allQuestions();
+    } else if (level === PRIVACY) {
+      questions = practiceQuestions(sectionId);
     } else {
       questions = DATA.questions[level].map((q) => ({ ...q, level }));
     }
@@ -545,7 +556,7 @@
 
   // 確認クイズのカード。全問題からランダムに1問出題し、「別の問題」で入れ替える
   function quickQuizCard() {
-    const pool = Object.keys(LEVELS).flatMap((lv) => DATA.questions[lv]);
+    const pool = allQuestions();
     const box = h("div", { class: "quick-card" });
     let current = null;
     let picked = null; // 選んだ選択肢の番号（未回答は null）
@@ -693,8 +704,7 @@
                 onclick: () =>
                   startQuiz({
                     title: `${lesson.id} ${lesson.title}`,
-                    level,
-                    practice: !level,
+                    level: level || PRIVACY,
                     lessonId: lesson.id,
                     count: null,
                     exitHash: `#/lesson/${lesson.id}`, // クイズを終えたら、このレッスンに戻る
@@ -711,7 +721,8 @@
   // ---- クイズ：設定画面 ----
   function renderQuizSetup() {
     quizActive = false;
-    const counts = { ...questionCounts, [ALL_LEVELS]: totalQuestions };
+    const counts = { ...questionCounts, [PRIVACY]: DATA.practice.questions.length, [ALL_LEVELS]: totalQuestions };
+    const names = { [ALL_LEVELS]: T.allLevels, ...LEVELS, [PRIVACY]: T.navPractice }; // クイズの題名に使う
     let selectedLevel = ALL_LEVELS;
     let selectedCount = 0; // QUIZ_COUNTS の何番目か
 
@@ -731,7 +742,7 @@
         label
       );
 
-    const levelOptions = [[ALL_LEVELS, T.allLevelsRandom], ...Object.entries(LEVELS)];
+    const levelOptions = [[ALL_LEVELS, T.allLevelsRandom], ...Object.entries(LEVELS), [PRIVACY, T.navPractice]];
     const levelBox = h(
       "fieldset",
       {},
@@ -765,7 +776,7 @@
             type: "button",
             onclick: () =>
               startQuiz({
-                title: selectedLevel === ALL_LEVELS ? T.allLevels : LEVELS[selectedLevel],
+                title: names[selectedLevel],
                 level: selectedLevel,
                 lessonId: null,
                 count: QUIZ_COUNTS[selectedCount],
@@ -780,9 +791,7 @@
 
   // 問題を用意してクイズを始める
   function startQuiz(params) {
-    const questions = params.practice
-      ? buildPractice(params.sectionId, params.lessonId)
-      : buildQuiz(params.level, params.lessonId, params.count);
+    const questions = buildQuiz(params);
     if (!questions.length) {
       alert(T.noQuestions);
       return;
@@ -1029,7 +1038,7 @@
   function renderPractice() {
     const data = DATA.practice;
     const start = (title, sectionId) =>
-      startQuiz({ title, practice: true, sectionId, exitHash: "#/practice" });
+      startQuiz({ title, level: PRIVACY, sectionId, exitHash: "#/practice" });
 
     render(
       pageHeader({ title: data.title, backLabel: T.backMenu, info: T.practiceCounts(data.lessons.length, data.questions.length) }),
@@ -1137,16 +1146,16 @@
       lessonMap[lesson.id] = { lesson, level, index };
     });
   }
-  const lessonCount = Object.keys(lessonMap).length; // ホームに出す件数（レベル別のレッスンだけ）
   // 個人情報保護士のレッスンも ID で引けるようにする（level は付けない）
   DATA.practice.lessons.forEach((lesson, index) => {
     lessonMap[lesson.id] = { lesson, index };
   });
+  const lessonCount = Object.keys(lessonMap).length; // ホームに出す件数（個人情報保護士も含む）
   const questionCounts = {};
   for (const level of Object.keys(LEVELS)) {
     questionCounts[level] = DATA.questions[level].length;
   }
-  const totalQuestions = Object.values(questionCounts).reduce((sum, n) => sum + n, 0);
+  const totalQuestions = allQuestions().length;
 
   renderChrome();
   window.addEventListener("hashchange", route);

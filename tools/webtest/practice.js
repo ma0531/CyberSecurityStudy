@@ -87,6 +87,32 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await go("#/practice");
   await click("button", "全分野の問題に挑戦");
   check("全分野から出題できる", await has(`全 ${p.total} 問`));
+  // 「クイズに挑戦」：個人情報保護士だけを選ぶと、その問題だけが出る。「すべて」には両方が含まれる
+  const all = await page.evaluate(() => Object.values(window.CYBER_DATA.questions).flat().length + window.CYBER_DATA.practice.questions.length);
+  await go("#/quiz");
+  check("クイズの範囲に個人情報保護士とすべての問題がある", (await has(`個人情報保護士（${p.total} 問）`)) && (await has(`すべての問題からランダム（${all} 問）`)), `すべて ${all} 問`);
+  await click("label", "個人情報保護士");
+  await click("button", "スタート");
+  let onlyPrivacy = await has("クイズ：個人情報保護士");
+  for (let i = 0; i < 10; i++) {
+    onlyPrivacy = onlyPrivacy && /［[^］]+］ PQ\d{3}/.test(await text());
+    await page.keyboard.press("Digit1");
+    await wait(80);
+    await page.keyboard.press("Enter");
+    await wait(80);
+  }
+  check("クイズに挑戦から、個人情報保護士の問題だけを10問解ける", onlyPrivacy && (await has("10 問中")) && !(await has("undefined")));
+  await go("#/quiz");
+  await click("label", "全問");
+  await click("button", "スタート");
+  const kinds = new Set();
+  for (let i = 0; i < 60; i++) {
+    kinds.add((await text()).match(/］ ([A-Z]+)\d{3}/)[1]);
+    await page.keyboard.press("Digit1");
+    await page.keyboard.press("Enter");
+  }
+  check("すべての問題では、レベル別と個人情報保護士が混ざって出る", (await has(`全 ${all} 問`)) && kinds.has("PQ") && kinds.size >= 3, [...kinds].join(" "));
+
   await go("#/lessons/beginner");
   await click(".tab", "個人情報保護士");
   check("レッスン一覧のタブからも移れる", (await hash()) === "#/practice");
