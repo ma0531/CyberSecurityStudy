@@ -382,7 +382,7 @@ h3 {
 
 .entry-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
   gap: 20px;
 }
 
@@ -501,6 +501,18 @@ h3 {
   display: flex;
   justify-content: flex-end;
   margin-top: 16px;
+}
+
+/* 問題や選択肢に長いコードが入っていても、途中で折り返して画面からはみ出さないようにする */
+.quick-question,
+.quick-choice,
+.quick-feedback,
+.question,
+.choice,
+.feedback,
+.review {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ---- はじめての方へ ---- */
@@ -721,6 +733,26 @@ legend {
   border-radius: 14px;
   background: #fdf6e3;
   font-size: 1rem;
+}
+
+/* 問題集のページ */
+.practice-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.practice-section h2,
+.notice-title {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.notice ul {
+  margin: 0;
+  padding-left: 1.2em;
 }
 
 .category-title {
