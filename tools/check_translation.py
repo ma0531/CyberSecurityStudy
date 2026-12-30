@@ -116,8 +116,15 @@ def main():
     check([x["url"] for x in en["links"]] == [x["url"] for x in ja["links"]], "practice: リンクの URL が違います")
     check([q["id"] for q in en["questions"]] == [q["id"] for q in ja["questions"]], "practice: ID の並びが違います")
     section_ids = {s["id"] for s in ja["sections"]}
+    check([x["id"] for x in en["lessons"]] == [x["id"] for x in ja["lessons"]], "practice: レッスンの ID の並びが違います")
+    lesson_section = {x["id"]: x["section"] for x in ja["lessons"]}
+    for j, e in zip(ja["lessons"], en["lessons"]):
+        check(set(e) == set(j) and e["section"] == j["section"] and e["reference_url"] == j["reference_url"], f"{j['id']}: キー・分野・URL が違います")
+        for key in ["content", "key_points", "keywords"]:
+            check(len(e[key]) == len(j[key]), f"{j['id']}: {key} の件数が違います")
     for j, e in zip(ja["questions"], en["questions"]):
         check(j["section"] in section_ids and e["section"] == j["section"], f"{j['id']}: 分野が違います")
+        check(e["lesson_id"] == j["lesson_id"] and lesson_section.get(j["lesson_id"]) == j["section"], f"{j['id']}: レッスンとの対応が違います")
         check(e["answer"] == j["answer"], f"{j['id']}: 正解の番号が違います")
         check(len(j["choices"]) == 4 and len(e["choices"]) == 4, f"{j['id']}: 選択肢が4つではありません")
         check(len(set(j["choices"])) == 4 and len(set(e["choices"])) == 4, f"{j['id']}: 同じ選択肢が重複しています")

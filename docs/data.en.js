@@ -4987,12 +4987,12 @@ window.CYBER_DATA = {
   ]
  },
  "practice": {
-  "title": "Personal Information Protection question set",
-  "description": "Original four-choice questions that follow the scope of the Certified Personal Information Protection Specialist exam (Parts I and II). No past or official sample questions are reproduced.",
+  "title": "Personal Information Protection study corner",
+  "description": "Lessons and original four-choice questions that follow the scope of the Certified Personal Information Protection Specialist exam (Parts I and II). No past or official sample questions are reproduced.",
   "notes": [
    "The questions are based on Japanese law in force as of December 2026 and on the guidelines of the Personal Information Protection Commission (PPC).",
-   "The amended Act on the Protection of Personal Information promulgated on July 17, 2026 takes effect, in principle, within two years of promulgation. It is not yet reflected in this question set.",
-   "This question set is for study and is not affiliated with the organization that runs the exam. For decisions at work, always check the law and the guidelines."
+   "The amended Act on the Protection of Personal Information promulgated on July 17, 2026 takes effect, in principle, within two years of promulgation. It is not yet reflected in this study corner.",
+   "This study corner is for study and is not affiliated with the organization that runs the exam. For decisions at work, always check the law and the guidelines."
   ],
   "sections": [
    {
@@ -5025,10 +5025,312 @@ window.CYBER_DATA = {
     "url": "https://www.joho-gakushu.or.jp/piip/"
    }
   ],
+  "lessons": [
+   {
+    "id": "PL01",
+    "section": "P1",
+    "category": "Privacy law",
+    "title": "Basics and terms of the Act on the Protection of Personal Information",
+    "summary": "Knowing the difference between personal information, personal data and retained personal data makes the whole law easier to understand.",
+    "content": [
+     "The Act aims to protect the rights and interests of individuals while taking into account the usefulness of personal information.",
+     "Personal information: information about a living individual that can identify a specific person (including information that can easily be matched with other information to do so), or that contains an individual identification code.",
+     "Individual identification code: a code designated by cabinet order as able to identify a person by itself, such as face or fingerprint data, passport numbers, driver's license numbers and Individual Numbers.",
+     "Special care-required personal information: information that needs particular care so that it does not lead to unfair discrimination or prejudice, such as race, creed, social status, medical history and criminal record.",
+     "Personal information that makes up a personal information database is called \"personal data\". Of that, data the business has authority to disclose or correct is called \"retained personal data\". The range narrows in that order, and the duties increase.",
+     "Anyone who uses a personal information database for a business is a \"personal information handling business operator\", regardless of how many people's data they handle or whether they are for profit. Small companies, non-profits and neighborhood associations are included."
+    ],
+    "key_points": [
+     "Personal information = information about a living individual",
+     "Personal information > personal data > retained personal data",
+     "Handle special care-required information with extra caution",
+     "The law applies regardless of numbers or profit"
+    ],
+    "keywords": [
+     "personal information",
+     "individual identification code",
+     "special care-required personal information",
+     "personal data",
+     "retained personal data",
+     "business operator"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL02",
+    "section": "P1",
+    "category": "Privacy law",
+    "title": "Rules for acquisition and use",
+    "summary": "The basic rule is to decide and communicate what the information is for, and use it only within that range.",
+    "content": [
+     "Specifying the purpose: decide as concretely as possible what the information will be used for. Wording such as \"for our business activities\" is not enough.",
+     "Proper acquisition: do not acquire information by improper means, such as lying or hiding the purpose.",
+     "Notifying or announcing the purpose: after acquiring information, promptly notify the individual or announce the purpose, unless it was announced in advance. When acquiring it directly from the individual through an application or entry form, indicate the purpose beforehand.",
+     "Limits on use: using information beyond what the purpose requires needs, as a rule, the individual's prior consent. There are exceptions, such as cases based on law.",
+     "Ban on inappropriate use: do not use information in a way that may encourage or induce illegal or unjust acts.",
+     "Special care-required personal information must not, as a rule, be acquired without the individual's consent."
+    ],
+    "key_points": [
+     "Specify the purpose concretely",
+     "Indicate it beforehand when acquiring directly",
+     "Use beyond the purpose needs consent as a rule",
+     "Improper acquisition and inappropriate use are banned"
+    ],
+    "keywords": [
+     "purpose of use",
+     "proper acquisition",
+     "notice and announcement",
+     "use beyond the purpose",
+     "inappropriate use",
+     "consent"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL03",
+    "section": "P1",
+    "category": "Privacy law",
+    "title": "Security control and responding to leaks",
+    "summary": "Learn the duty to protect personal data, and whom to inform and by when if it leaks.",
+    "content": [
+     "Security control: you have a duty to take necessary and appropriate measures to prevent personal data from being leaked, lost or damaged.",
+     "Supervising workers and contractors: you have a duty to supervise workers, including part-time and dispatched staff as well as full-time employees, and companies entrusted with handling the data.",
+     "Accuracy and erasure: strive to keep data accurate and up to date within the range the purpose requires, and to erase it without delay when it is no longer needed.",
+     "Four kinds of leak must be reported and notified: those that (1) include special care-required personal information, (2) may cause financial damage, (3) may have been carried out for an improper purpose, or (4) affect more than 1,000 individuals.",
+     "Reports to the Personal Information Protection Commission are made in two stages: a preliminary report within roughly 3 to 5 days of learning of the leak, and a final report within 30 days, or 60 days if an improper purpose is possible.",
+     "The individuals must also be notified. If that is difficult, take alternative measures such as a public announcement and an inquiry desk."
+    ],
+    "key_points": [
+     "Security control, and supervision of workers and contractors",
+     "Four kinds of leak must be reported",
+     "Preliminary: 3 to 5 days; final: 30 days (60 for improper purposes)",
+     "The individuals must be notified too"
+    ],
+    "keywords": [
+     "security control measures",
+     "supervising contractors",
+     "leak reporting",
+     "preliminary report",
+     "final report",
+     "notifying individuals"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/leakAction/"
+   },
+   {
+    "id": "PL04",
+    "section": "P1",
+    "category": "Privacy law",
+    "title": "Rules for providing data to third parties",
+    "summary": "Passing personal data to outsiders needs the individual's consent as a rule. Learn the exceptions and the duty to keep records too.",
+    "content": [
+     "Providing personal data to a third party requires, as a rule, the individual's prior consent. Exceptions include cases based on law, and cases where it is needed to protect a person's life and the like and consent is difficult to obtain.",
+     "Cases that do not count as a \"third party\": (1) entrustment within the range needed for the purpose, (2) business succession such as a merger, and (3) joint use where the required matters have been notified to the individual or made easily accessible in advance.",
+     "Opt-out: a procedure for providing data without consent on conditions such as stopping provision at the individual's request. The required matters must be notified to individuals or made accessible, and filed with the Personal Information Protection Commission. Special care-required information and some other data are excluded.",
+     "Third parties in foreign countries: as a rule, you need the individual's consent to provision to a third party abroad. When obtaining it, give the individual information such as the country's name and its system for protecting personal information.",
+     "Record keeping: as a rule, both the provider and the recipient make and keep records, in principle for three years. The recipient also confirms matters such as how the other party acquired the data."
+    ],
+    "key_points": [
+     "Provision to third parties needs consent as a rule",
+     "Entrustment, succession and joint use are not \"third parties\"",
+     "Opt-out requires filing with the Commission",
+     "Keep records of provision and receipt, in principle for three years"
+    ],
+    "keywords": [
+     "provision to third parties",
+     "entrustment",
+     "joint use",
+     "opt-out",
+     "third party in a foreign country",
+     "confirmation and records"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL05",
+    "section": "P1",
+    "category": "Privacy law",
+    "title": "Individuals' rights and responding to requests",
+    "summary": "Individuals can request disclosure, correction, suspension of use and more for their own data. Learn how a business should respond.",
+    "content": [
+     "Letting people know: make matters such as the business's name, the purposes of use of all retained personal data, the request procedures and where to complain available to individuals.",
+     "Disclosure: an individual can request disclosure of retained personal data, specifying a method such as an electronic record or a written document. Records of provision to third parties can also be disclosed.",
+     "Correction: if the content is not factual, the individual can request correction, addition or deletion. The business investigates without delay, acts on the result and notifies the individual.",
+     "Suspension of use: this can be requested not only for use beyond the purpose or improper acquisition, but also when the business no longer needs the data or when a leak subject to reporting has occurred.",
+     "Fees: if you charge a fee for disclosure and the like, set an amount within a reasonable range that takes actual costs into account.",
+     "Complaints: strive to handle complaints appropriately and promptly, by setting up a contact point and procedures."
+    ],
+    "key_points": [
+     "The individual can specify the method of disclosure",
+     "Correction can be requested for data that is not factual",
+     "Suspension can be requested for data no longer needed",
+     "Set fees within a reasonable range"
+    ],
+    "keywords": [
+     "disclosure",
+     "correction",
+     "suspension of use",
+     "third-party provision records",
+     "fees",
+     "complaint handling"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL06",
+    "section": "P1",
+    "category": "Privacy law",
+    "title": "Pseudonymously processed, anonymously processed and personally referable information",
+    "summary": "A summary of three categories for making use of data, and how the rules differ.",
+    "content": [
+     "Pseudonymously processed information: processed so that a person cannot be identified unless it is matched with other information, for example by deleting names or replacing them with codes. It is mainly for internal analysis, and providing it to third parties is prohibited as a rule.",
+     "Anonymously processed information: processed so that a person cannot be identified and the original information cannot be restored. It can be provided to third parties without consent if duties such as announcing the items it contains are observed.",
+     "For both, matching with other information in order to identify the original person is prohibited.",
+     "Personally referable information: information about a living individual, such as web browsing history or location, that is not personal information, pseudonymously processed information or anonymously processed information.",
+     "If the recipient is expected to acquire personally referable information as personal data, you must confirm that the individual's consent has been obtained.",
+     "Statistical information: information from several people that has been combined so that it no longer corresponds to any specific individual is not personal information."
+    ],
+    "key_points": [
+     "Pseudonymous = mainly internal analysis; anonymous = can be provided",
+     "Matching to identify a person is prohibited",
+     "Confirm consent if browsing history becomes personal data at the recipient"
+    ],
+    "keywords": [
+     "pseudonymously processed information",
+     "anonymously processed information",
+     "personally referable information",
+     "ban on identification",
+     "statistical information",
+     "cookie"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL07",
+    "section": "P2",
+    "category": "My Number Act",
+    "title": "Basics of the My Number Act",
+    "summary": "The law limits when an Individual Number may be used. This lesson focuses on where it is stricter than general privacy law.",
+    "content": [
+     "An Individual Number (My Number) has 12 digits. Personal information that contains an Individual Number is called \"specific personal information\".",
+     "Limits on use: it can be used only for work set by law, such as social security, tax and disaster response. Companies use it for things like withholding tax slips and social insurance procedures. As a rule, it cannot be used for other purposes even with the individual's consent.",
+     "Limits on provision, collection and storage: except where the law allows, you must not ask for an Individual Number, or provide, collect or store specific personal information.",
+     "Identity verification: when receiving an Individual Number from a person, check both that the number is correct and that the person is its holder.",
+     "Subcontracting: this is not possible without the permission of the original entrusting party.",
+     "Disposal: when the number is no longer needed for the work and the legal retention period has passed, dispose of or delete it as soon as possible in a way that cannot be restored.",
+     "A Corporate Number has 13 digits, is published and can be freely used by anyone. It is handled very differently from an Individual Number."
+    ],
+    "key_points": [
+     "Usable only for social security, tax, disaster response and the like",
+     "Cannot be used for other purposes even with consent",
+     "Check both the number and the identity",
+     "Subcontracting needs the original party's permission"
+    ],
+    "keywords": [
+     "Individual Number",
+     "specific personal information",
+     "identity verification",
+     "subcontracting",
+     "disposal",
+     "Corporate Number"
+    ],
+    "reference_url": "https://www.ppc.go.jp/legal/policy/my_number_guideline_jigyosha/"
+   },
+   {
+    "id": "PL08",
+    "section": "P3",
+    "category": "Measures and security",
+    "title": "Organizational and human security control",
+    "summary": "Make rules and a structure, train people, then check and improve. This is the foundation of security control.",
+    "content": [
+     "First, identify the personal information the organization holds, list it in a register, and find the risks along the flow from acquisition to disposal.",
+     "Prepare a basic policy on protecting personal data, and handling rules for each stage: acquisition, use, storage, provision and disposal.",
+     "Organizational measures: appoint a person responsible, operate according to the rules, prepare a means of checking how data is handled (such as a register), set up a reporting structure for leaks, and review through regular checks and audits.",
+     "Human measures: give workers regular education and training, and include confidentiality matters in the work rules.",
+     "Audits are carried out by someone independent of the audited department, and lead to improvement through the Plan-Do-Check-Act (PDCA) cycle.",
+     "For contractors, set selection criteria, stipulate security control and subcontracting conditions in the contract, and regularly check how data is handled."
+    ],
+    "key_points": [
+     "Start by listing personal information in a register",
+     "Organizational = structure, rules, checks; human = training",
+     "Audits are done by someone independent",
+     "Supervise contractors by selection, contract and checks"
+    ],
+    "keywords": [
+     "basic policy",
+     "handling rules",
+     "organizational measures",
+     "human measures",
+     "audit",
+     "PDCA"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL09",
+    "section": "P3",
+    "category": "Measures and security",
+    "title": "Physical security control in the office",
+    "summary": "Measures in visible places: entry and exit, documents on desks, and taking out or disposing of equipment.",
+    "content": [
+     "Managing areas: separate server rooms and offices where personal data is handled, control entry and keep records. Watch out for tailgating, where someone follows an authorized person in.",
+     "Preventing theft: keep documents, equipment and storage media in locked cabinets, and secure laptops with cable locks.",
+     "Preventing prying eyes: when you leave your seat, put documents away (clear desk) and lock the screen (clear screen). Think about the direction of screens and use privacy filters.",
+     "Carrying data: when taking personal data out, set rules for approval and records, protect it with encryption and passwords, and include only what is needed.",
+     "Disposal: use methods that cannot be restored, such as shredding or dissolving documents, and erasing storage devices with dedicated software or destroying them physically. Keep a record.",
+     "Disaster measures: prepare a UPS (uninterruptible power supply) for power cuts, keep backups in a distant place and practice the recovery procedure."
+    ],
+    "key_points": [
+     "Separate areas and record entry and exit",
+     "Clear desk and clear screen",
+     "Taking data out: approval, records, encryption",
+     "Dispose in a way that cannot be restored, and keep records"
+    ],
+    "keywords": [
+     "entry control",
+     "tailgating",
+     "clear desk",
+     "clear screen",
+     "disposal",
+     "UPS"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   },
+   {
+    "id": "PL10",
+    "section": "P3",
+    "category": "Measures and security",
+    "title": "Technical security control and defending against threats",
+    "summary": "How to protect systems, and how to prepare for everyday accidents such as misdirected email and insider wrongdoing.",
+    "content": [
+     "Technical measures: (1) access control (limiting who can use what), (2) identifying and authenticating people who access data, (3) preventing unauthorized access from outside, and (4) preventing leaks when information systems are used.",
+     "Give each person their own ID and do not share IDs. Review rights immediately when someone moves or leaves. Use multi-factor authentication for important systems.",
+     "Against attacks from outside, combine applying updates, anti-malware measures, firewalls and log monitoring.",
+     "Against insider wrongdoing, minimizing rights, collecting and regularly checking logs, and restricting storage media are effective. Letting people know they are monitored also deters it.",
+     "Prevent misdirected email by checking recipients and attachments before sending, using a function that holds outgoing mail briefly, and using BCC or a mailing system for bulk mail.",
+     "Encrypting data limits the damage if it is lost or stolen. Personal data protected by advanced encryption or similar measures is excluded from the leak reporting requirement."
+    ],
+    "key_points": [
+     "Access control, identification and authentication, blocking intrusion, preventing leaks",
+     "Do not share IDs, and keep rights to a minimum",
+     "Do not just collect logs; check them regularly",
+     "Prevent misdirected mail with checks, BCC and mailing systems"
+    ],
+    "keywords": [
+     "access control",
+     "identification and authentication",
+     "logs",
+     "insider wrongdoing",
+     "misdirected email",
+     "encryption"
+    ],
+    "reference_url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+   }
+  ],
   "questions": [
    {
     "id": "PQ001",
     "section": "P1",
+    "lesson_id": "PL01",
     "type": "multiple_choice",
     "question": "Which correctly describes \"personal information\" under Japan's Act on the Protection of Personal Information?",
     "choices": [
@@ -5043,6 +5345,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ002",
     "section": "P1",
+    "lesson_id": "PL01",
     "type": "multiple_choice",
     "question": "Which of these is an \"individual identification code\", designated by cabinet order as able to identify a specific person by itself?",
     "choices": [
@@ -5057,6 +5360,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ003",
     "section": "P1",
+    "lesson_id": "PL01",
     "type": "multiple_choice",
     "question": "Which of these is \"special care-required personal information\"?",
     "choices": [
@@ -5071,6 +5375,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ004",
     "section": "P1",
+    "lesson_id": "PL02",
     "type": "multiple_choice",
     "question": "What is required, as a rule, to acquire special care-required personal information?",
     "choices": [
@@ -5085,6 +5390,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ005",
     "section": "P1",
+    "lesson_id": "PL02",
     "type": "multiple_choice",
     "question": "Which is the most appropriate way to specify the purpose of using personal information?",
     "choices": [
@@ -5099,6 +5405,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ006",
     "section": "P1",
+    "lesson_id": "PL02",
     "type": "multiple_choice",
     "question": "What is required, as a rule, to handle personal information beyond what is needed to achieve the specified purpose?",
     "choices": [
@@ -5113,6 +5420,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ007",
     "section": "P1",
+    "lesson_id": "PL02",
     "type": "multiple_choice",
     "question": "What is required, as a rule, when you acquire personal information written on a document, such as an application form, directly from the individual?",
     "choices": [
@@ -5127,6 +5435,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ008",
     "section": "P1",
+    "lesson_id": "PL04",
     "type": "multiple_choice",
     "question": "Which is the correct principle for providing personal data to a third party?",
     "choices": [
@@ -5141,6 +5450,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ009",
     "section": "P1",
+    "lesson_id": "PL04",
     "type": "multiple_choice",
     "question": "Which of these may not be provided to a third party through the opt-out procedure?",
     "choices": [
@@ -5155,6 +5465,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ010",
     "section": "P1",
+    "lesson_id": "PL03",
     "type": "multiple_choice",
     "question": "When you entrust the entry of personal data to an outside company, which is a correct duty of the entrusting business?",
     "choices": [
@@ -5169,6 +5480,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ011",
     "section": "P1",
+    "lesson_id": "PL03",
     "type": "multiple_choice",
     "question": "Which leak of personal data must be reported to the Personal Information Protection Commission regardless of how many individuals are affected?",
     "choices": [
@@ -5183,6 +5495,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ012",
     "section": "P1",
+    "lesson_id": "PL03",
     "type": "multiple_choice",
     "question": "What is the guideline for when to submit the \"preliminary report\" after learning of a leak that must be reported?",
     "choices": [
@@ -5197,6 +5510,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ013",
     "section": "P1",
+    "lesson_id": "PL03",
     "type": "multiple_choice",
     "question": "After learning of a leak of personal data caused by unauthorized access, what is the deadline for the \"final report\"?",
     "choices": [
@@ -5211,6 +5525,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ014",
     "section": "P1",
+    "lesson_id": "PL05",
     "type": "multiple_choice",
     "question": "When an individual requests disclosure of retained personal data, which is correct about the method of disclosure?",
     "choices": [
@@ -5225,6 +5540,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ015",
     "section": "P1",
+    "lesson_id": "PL06",
     "type": "multiple_choice",
     "question": "Which correctly describes \"pseudonymously processed information\" and \"anonymously processed information\"?",
     "choices": [
@@ -5239,6 +5555,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ016",
     "section": "P1",
+    "lesson_id": "PL06",
     "type": "multiple_choice",
     "question": "Which is correct about \"personally referable information\", such as website browsing history, which cannot identify a specific person by itself?",
     "choices": [
@@ -5253,6 +5570,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ017",
     "section": "P2",
+    "lesson_id": "PL07",
     "type": "multiple_choice",
     "question": "In which case may a private company use its employees' Individual Numbers (My Number)?",
     "choices": [
@@ -5267,6 +5585,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ018",
     "section": "P2",
+    "lesson_id": "PL07",
     "type": "multiple_choice",
     "question": "Which is correct about using an Individual Number beyond its purpose when the individual has consented?",
     "choices": [
@@ -5281,6 +5600,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ019",
     "section": "P2",
+    "lesson_id": "PL07",
     "type": "multiple_choice",
     "question": "What must a company do when it receives an Individual Number from an employee?",
     "choices": [
@@ -5295,6 +5615,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ020",
     "section": "P2",
+    "lesson_id": "PL07",
     "type": "multiple_choice",
     "question": "The work requiring an Individual Number is finished, and the legal retention period for the documents has also passed. What is the correct way to handle the number?",
     "choices": [
@@ -5309,6 +5630,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ021",
     "section": "P2",
+    "lesson_id": "PL07",
     "type": "multiple_choice",
     "question": "A company entrusted with work involving Individual Numbers wants to subcontract it to another company. Which condition is correct?",
     "choices": [
@@ -5323,6 +5645,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ022",
     "section": "P2",
+    "lesson_id": "PL07",
     "type": "multiple_choice",
     "question": "Which correctly describes a \"Corporate Number\"?",
     "choices": [
@@ -5337,6 +5660,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ023",
     "section": "P3",
+    "lesson_id": "PL08",
     "type": "multiple_choice",
     "question": "Which of these is an \"organizational security control measure\"?",
     "choices": [
@@ -5351,6 +5675,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ024",
     "section": "P3",
+    "lesson_id": "PL08",
     "type": "multiple_choice",
     "question": "Which of these is a \"human security control measure\"?",
     "choices": [
@@ -5365,6 +5690,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ025",
     "section": "P3",
+    "lesson_id": "PL09",
     "type": "multiple_choice",
     "question": "Which of these is a \"physical security control measure\"?",
     "choices": [
@@ -5379,6 +5705,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ026",
     "section": "P3",
+    "lesson_id": "PL10",
     "type": "multiple_choice",
     "question": "Which of these is a \"technical security control measure\"?",
     "choices": [
@@ -5393,6 +5720,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ027",
     "section": "P3",
+    "lesson_id": "PL09",
     "type": "multiple_choice",
     "question": "What is the most appropriate way to dispose of a PC containing personal data?",
     "choices": [
@@ -5407,6 +5735,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ028",
     "section": "P3",
+    "lesson_id": "PL09",
     "type": "multiple_choice",
     "question": "Which pair of measures prevents personal information from being seen on desk documents or a screen when you leave your seat?",
     "choices": [
@@ -5421,6 +5750,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ029",
     "section": "P3",
+    "lesson_id": "PL09",
     "type": "multiple_choice",
     "question": "What do you call entering a room where personal data is handled by following an authorized person in without being authenticated?",
     "choices": [
@@ -5435,6 +5765,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ030",
     "section": "P3",
+    "lesson_id": "PL08",
     "type": "multiple_choice",
     "question": "What is the most appropriate first step for finding risks in how personal data is handled?",
     "choices": [
@@ -5449,6 +5780,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ031",
     "section": "P3",
+    "lesson_id": "PL10",
     "type": "multiple_choice",
     "question": "What is the most appropriate measure against employees improperly taking personal data out?",
     "choices": [
@@ -5463,6 +5795,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ032",
     "section": "P3",
+    "lesson_id": "PL10",
     "type": "multiple_choice",
     "question": "You sent an email newsletter to 1,200 customers with everyone's address in the CC field by mistake. What is the most appropriate response?",
     "choices": [
@@ -5477,6 +5810,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ033",
     "section": "P3",
+    "lesson_id": "PL10",
     "type": "multiple_choice",
     "question": "What is the most appropriate measure against leaks of personal data when taking a laptop outside the company?",
     "choices": [
@@ -5491,6 +5825,7 @@ window.CYBER_DATA = {
    {
     "id": "PQ034",
     "section": "P3",
+    "lesson_id": "PL08",
     "type": "multiple_choice",
     "question": "Which best describes an \"audit\" carried out to keep improving the protection of personal information?",
     "choices": [
@@ -5501,6 +5836,396 @@ window.CYBER_DATA = {
     ],
     "answer": 0,
     "explanation": "To be fair, an audit is carried out by someone independent of the department being audited. It corresponds to Check in Plan-Do-Check-Act, and its results lead to a review."
+   },
+   {
+    "id": "PQ035",
+    "section": "P1",
+    "lesson_id": "PL01",
+    "type": "multiple_choice",
+    "question": "Which correctly describes a \"personal information handling business operator\"?",
+    "choices": [
+     "Anyone who uses a personal information database for a business, regardless of the number of people or whether it is for profit",
+     "Only companies that handle the personal information of more than 5,000 people",
+     "Only stock companies; non-profits and neighborhood associations are not included",
+     "Only companies registered with the Personal Information Protection Commission"
+    ],
+    "answer": 0,
+    "explanation": "Operators handling few people's data used to be exempt, but now the law applies regardless of the number. Non-profits, neighborhood associations and sole proprietors are included."
+   },
+   {
+    "id": "PQ036",
+    "section": "P1",
+    "lesson_id": "PL01",
+    "type": "multiple_choice",
+    "question": "Which correctly describes \"personal data\"?",
+    "choices": [
+     "A term only for personal information written on paper",
+     "A term only for encrypted personal information",
+     "Data recording a company's sales and the like",
+     "Personal information that makes up a personal information database"
+    ],
+    "answer": 3,
+    "explanation": "A collection organized so that specific people can be searched for, such as a customer list, is a \"personal information database\", and the personal information in it is \"personal data\". Paper lists count too if they are organized for easy searching."
+   },
+   {
+    "id": "PQ037",
+    "section": "P1",
+    "lesson_id": "PL01",
+    "type": "multiple_choice",
+    "question": "What do you call personal data that a business has the authority to disclose, correct or stop using?",
+    "choices": [
+     "Statistical information",
+     "Retained personal data",
+     "Anonymously processed information",
+     "Public information"
+    ],
+    "answer": 1,
+    "explanation": "Retained personal data is subject to individuals' requests for disclosure, correction and so on. Data merely held on behalf of a client, without that authority, does not count."
+   },
+   {
+    "id": "PQ038",
+    "section": "P1",
+    "lesson_id": "PL02",
+    "type": "multiple_choice",
+    "question": "Which of these violates the rule on \"proper acquisition\" of personal information?",
+    "choices": [
+     "Writing the purpose of use on an application form and having it filled in",
+     "Receiving a business card from the person",
+     "Hiding the real purpose and getting personal information by stating a false one",
+     "Seeing contact details the person has published and making necessary business contact"
+    ],
+    "answer": 2,
+    "explanation": "Acquisition by deceit or other improper means is prohibited. Examples are getting information by lying about the purpose, or buying a list knowing that it was obtained improperly."
+   },
+   {
+    "id": "PQ039",
+    "section": "P1",
+    "lesson_id": "PL02",
+    "type": "multiple_choice",
+    "question": "Which of these is \"inappropriate use\", prohibited by the Act?",
+    "choices": [
+     "Using it to ship products within the stated purpose",
+     "Using it to calculate employees' pay",
+     "Providing personal information to someone when you know it may be used for illegal acts",
+     "Using it to answer an inquiry from the person"
+    ],
+    "answer": 2,
+    "explanation": "Personal information must not be used in a way that may encourage or induce illegal or unjust acts."
+   },
+   {
+    "id": "PQ040",
+    "section": "P1",
+    "lesson_id": "PL02",
+    "type": "multiple_choice",
+    "question": "In which case may personal information be used beyond the specified purpose without the individual's consent?",
+    "choices": [
+     "When responding, based on law, to an inquiry from the police for an investigation",
+     "When using it to advertise a new product looks likely to raise sales",
+     "When another department in the company asks for it",
+     "When contacting the individual is troublesome"
+    ],
+    "answer": 0,
+    "explanation": "Use beyond the purpose without consent is allowed when based on law. Other exceptions include cases where it is needed to protect a person's life, body or property and consent is difficult to obtain."
+   },
+   {
+    "id": "PQ041",
+    "section": "P1",
+    "lesson_id": "PL03",
+    "type": "multiple_choice",
+    "question": "What should a business strive to do with personal data it no longer needs to use?",
+    "choices": [
+     "Keep all of it in case it is needed some day",
+     "Erase it without delay",
+     "Sell it to companies that want it",
+     "Make it viewable by anyone in the company"
+    ],
+    "answer": 1,
+    "explanation": "Keeping unneeded data makes the damage from a leak larger. Where the law sets a retention period, keep it for that period."
+   },
+   {
+    "id": "PQ042",
+    "section": "P1",
+    "lesson_id": "PL03",
+    "type": "multiple_choice",
+    "question": "A leak subject to reporting has occurred, but you do not have contact details and it is difficult to notify the individuals. What is appropriate?",
+    "choices": [
+     "Do nothing, because they cannot be notified",
+     "Do not report to the Personal Information Protection Commission either until contact details are found",
+     "Publish the individuals' names and addresses on the internet to inform them",
+     "Take alternative measures to protect their rights and interests, such as announcing the case and setting up an inquiry desk"
+    ],
+    "answer": 3,
+    "explanation": "If notifying individuals is difficult, take alternative measures such as an announcement and a desk where people can check whether they are affected. Reporting to the Commission is still required separately."
+   },
+   {
+    "id": "PQ043",
+    "section": "P1",
+    "lesson_id": "PL04",
+    "type": "multiple_choice",
+    "question": "Which case is not provision to a \"third party\" and does not need the individual's consent?",
+    "choices": [
+     "Entrusting a delivery company with address information, within the range needed, to deliver products",
+     "Selling a customer list to a list broker",
+     "Giving it to a friend's company to use for sales",
+     "Giving it without reason to a parent company that is a separate legal entity"
+    ],
+    "answer": 0,
+    "explanation": "Entrustment within the range needed for the purpose, business succession such as a merger, and joint use that meets the conditions are not provision to a \"third party\". With entrustment, you have a duty to supervise the contractor."
+   },
+   {
+    "id": "PQ044",
+    "section": "P1",
+    "lesson_id": "PL04",
+    "type": "multiple_choice",
+    "question": "What procedure is needed to provide personal data to a third party through opt-out?",
+    "choices": [
+     "Post it on the company's internal notice board",
+     "Telephone the individuals after providing the data",
+     "No procedure is needed",
+     "Notify individuals of the required matters or make them easily accessible in advance, and file with the Personal Information Protection Commission"
+    ],
+    "answer": 3,
+    "explanation": "Opt-out requires filing with the Personal Information Protection Commission, which publishes what was filed. If an individual asks, provision must stop."
+   },
+   {
+    "id": "PQ045",
+    "section": "P1",
+    "lesson_id": "PL04",
+    "type": "multiple_choice",
+    "question": "When obtaining consent to provide personal data to a third party in a foreign country, what information should be given to the individual?",
+    "choices": [
+     "The names of all the recipient's employees",
+     "The name of the country and information about its system for protecting personal information",
+     "Tourist information about the country",
+     "Your own company's past sales"
+    ],
+    "answer": 1,
+    "explanation": "When obtaining consent, give information such as the country's name, its system for protecting personal information and the protective measures the recipient takes, so that the individual can decide with an understanding of the risks."
+   },
+   {
+    "id": "PQ046",
+    "section": "P1",
+    "lesson_id": "PL04",
+    "type": "multiple_choice",
+    "question": "In principle, how long must records made when providing personal data to a third party be kept?",
+    "choices": [
+     "One week",
+     "Thirty years",
+     "Three years",
+     "They do not need to be kept"
+    ],
+    "answer": 2,
+    "explanation": "As a rule, both the provider and the recipient make records and keep them for three years. There are exceptions with different periods, such as when a contract is used in place of a record."
+   },
+   {
+    "id": "PQ047",
+    "section": "P1",
+    "lesson_id": "PL05",
+    "type": "multiple_choice",
+    "question": "An individual says \"the address you have registered is wrong, so please correct it\". What is the appropriate response?",
+    "choices": [
+     "Refuse, saying you do not accept address changes",
+     "Sell all of the individual's data without investigating",
+     "Make the necessary investigation without delay, correct it based on the result and notify the individual",
+     "Deal with it together with others a year later"
+    ],
+    "answer": 2,
+    "explanation": "If retained personal data is not factual, the individual can request correction, addition or deletion. Even if you decide not to correct it, you must notify the individual of that without delay."
+   },
+   {
+    "id": "PQ048",
+    "section": "P1",
+    "lesson_id": "PL05",
+    "type": "multiple_choice",
+    "question": "In which case can an individual request that the use of retained personal data be stopped or the data erased?",
+    "choices": [
+     "When the business no longer needs to use the data",
+     "When the business's opening hours change",
+     "When the business's logo changes",
+     "There is no case in which an individual can request this"
+    ],
+    "answer": 0,
+    "explanation": "It can be requested for use beyond the purpose or improper acquisition, and also when the data is no longer needed, when a leak subject to reporting has occurred, or when the individual's rights or legitimate interests may be harmed."
+   },
+   {
+    "id": "PQ049",
+    "section": "P1",
+    "lesson_id": "PL05",
+    "type": "multiple_choice",
+    "question": "If you charge a fee for disclosing retained personal data, which is the correct way to set it?",
+    "choices": [
+     "Make it as high as possible to reduce requests",
+     "Set it within a range recognized as reasonable, taking actual costs into account",
+     "Decide it according to the requester's income",
+     "Charging a fee is prohibited by law"
+    ],
+    "answer": 1,
+    "explanation": "You may charge a fee, but it must be within a reasonable range that takes actual costs into account. The amount must be made available to individuals."
+   },
+   {
+    "id": "PQ050",
+    "section": "P1",
+    "lesson_id": "PL06",
+    "type": "multiple_choice",
+    "question": "What must a business that receives anonymously processed information not do?",
+    "choices": [
+     "Analyze statistical trends",
+     "Use it as a reference for product development",
+     "Take measures to manage it safely",
+     "Match it with other information in order to identify the original person"
+    ],
+    "answer": 3,
+    "explanation": "When handling anonymously or pseudonymously processed information, acts such as matching it with other information to identify the original person are prohibited."
+   },
+   {
+    "id": "PQ051",
+    "section": "P2",
+    "lesson_id": "PL07",
+    "type": "multiple_choice",
+    "question": "What do you call personal information that contains an Individual Number (My Number)?",
+    "choices": [
+     "Specific personal information",
+     "Anonymously processed information",
+     "Corporate information",
+     "Personally referable information"
+    ],
+    "answer": 0,
+    "explanation": "Use, provision, collection and storage of specific personal information are restricted more strictly than for ordinary personal information."
+   },
+   {
+    "id": "PQ052",
+    "section": "P2",
+    "lesson_id": "PL07",
+    "type": "multiple_choice",
+    "question": "A shop is shown an Individual Number Card to verify identity for a membership registration. What is appropriate?",
+    "choices": [
+     "Copy the Individual Number on the back and use it as the member number",
+     "Register the Individual Number in the member list",
+     "Keep the card for a month",
+     "Check the name, address and so on on the front, and do not write down or copy the Individual Number on the back"
+    ],
+    "answer": 3,
+    "explanation": "The front of the card can be used as proof of identity. However, except where the law allows, an Individual Number must not be collected or stored."
+   },
+   {
+    "id": "PQ053",
+    "section": "P2",
+    "lesson_id": "PL07",
+    "type": "multiple_choice",
+    "question": "Which is correct about security control for Individual Numbers?",
+    "choices": [
+     "The Individual Numbers of deceased people may be freely published",
+     "Not only the numbers of living people but also those of deceased people are covered",
+     "Companies with few employees do not need security control",
+     "Individual Numbers written on paper are not covered"
+    ],
+    "answer": 1,
+    "explanation": "The My Number Act requires security control for Individual Numbers including those of deceased people. This differs from \"personal information\" under general privacy law, which is limited to living individuals."
+   },
+   {
+    "id": "PQ054",
+    "section": "P3",
+    "lesson_id": "PL08",
+    "type": "multiple_choice",
+    "question": "Who is included in the \"workers\" a business must supervise?",
+    "choices": [
+     "Full-time employees only",
+     "Only people within a year of joining",
+     "Part-time and temporary staff, dispatched workers and directors, as well as full-time employees",
+     "Only people in the privacy department"
+    ],
+    "answer": 2,
+    "explanation": "\"Workers\" broadly means people who do the business's work under its direction and supervision. It is not decided only by whether there is an employment contract."
+   },
+   {
+    "id": "PQ055",
+    "section": "P3",
+    "lesson_id": "PL08",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate way to choose a company to entrust with personal data?",
+    "choices": [
+     "Choose the cheapest without looking at other conditions",
+     "If it is an acquaintance's company, neither check nor sign a contract",
+     "Confirm in advance that its security control meets the level your company requires",
+     "Decide just by hearing the contractor's name"
+    ],
+    "answer": 2,
+    "explanation": "Supervising a contractor requires choosing an appropriate one, a contract covering security control and subcontracting conditions, and regularly keeping track of how data is handled."
+   },
+   {
+    "id": "PQ056",
+    "section": "P3",
+    "lesson_id": "PL09",
+    "type": "multiple_choice",
+    "question": "Which pair of measures is most appropriate for protecting data against disasters and power cuts?",
+    "choices": [
+     "Installing a UPS (uninterruptible power supply) and keeping backups in a distant place",
+     "Clear desk and clear screen",
+     "Privacy filters and cable locks",
+     "Entry passes and a visitor book"
+    ],
+    "answer": 0,
+    "explanation": "A UPS gives you time to shut equipment down safely in a power cut. If backups are kept only in the same building, they may be lost together in a fire or flood."
+   },
+   {
+    "id": "PQ057",
+    "section": "P3",
+    "lesson_id": "PL09",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate measure against leaks of personal information from copiers and multifunction printers?",
+    "choices": [
+     "Leave printouts in the tray until they are needed",
+     "Print only after the user is verified, for example with an IC card, and collect the printouts at once",
+     "Do not check the internal storage when returning or disposing of the machine",
+     "Let anyone take away other people's printouts"
+    ],
+    "answer": 1,
+    "explanation": "Forgotten or mixed-up printouts are a common cause of leaks. Multifunction printers have storage that can retain data, so it must also be erased when the machine is returned or disposed of."
+   },
+   {
+    "id": "PQ058",
+    "section": "P3",
+    "lesson_id": "PL10",
+    "type": "multiple_choice",
+    "question": "Which is an appropriate way to manage IDs for a system that handles personal data?",
+    "choices": [
+     "Share one ID within a department",
+     "Keep a departed person's ID for their successor",
+     "Give everyone administrator rights",
+     "Assign one ID per person, and change or suspend rights immediately when someone moves or leaves"
+    ],
+    "answer": 3,
+    "explanation": "If an ID is shared, you cannot tell who performed an operation. IDs that are no longer used may be abused for unauthorized access."
+   },
+   {
+    "id": "PQ059",
+    "section": "P3",
+    "lesson_id": "PL10",
+    "type": "multiple_choice",
+    "question": "Which is appropriate for the logs (operation records) of a system that handles personal data?",
+    "choices": [
+     "Record who handled which data and when, check the logs regularly, and store them so that they cannot be altered",
+     "Just record them; there is no need to check them",
+     "Delete them all every day to save space",
+     "Let users freely rewrite their own logs"
+    ],
+    "answer": 0,
+    "explanation": "Checking logs regularly lets you notice anomalies such as mass downloads early. If a leak occurs, they also help you investigate the extent of the impact."
+   },
+   {
+    "id": "PQ060",
+    "section": "P3",
+    "lesson_id": "PL10",
+    "type": "multiple_choice",
+    "question": "What is the most appropriate measure against misdirected email when sending a file containing personal data outside the company?",
+    "choices": [
+     "When in a hurry, send it without checking",
+     "Trust the auto-complete suggestions for recipients as they are",
+     "If you send it to the wrong person, wait until they notice",
+     "Check the recipient and attachments before sending, and also use a function that holds outgoing mail briefly"
+    ],
+    "answer": 3,
+    "explanation": "Choosing a recipient with a similar name is a common mistake. With a hold function, you can cancel when you notice right after sending. Another way is to use a sharing service that lets you stop access later."
    }
   ]
  }

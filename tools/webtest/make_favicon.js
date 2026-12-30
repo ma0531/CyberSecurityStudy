@@ -1,8 +1,8 @@
-// docs/favicon.svg から、PNG のアイコンを作るスクリプト（ヘッドレスの Edge または Chrome で描画して保存する）。
+// docs/favicon.svg から、PNG のアイコンを作るスクリプト（ヘッドレスの Chrome（無ければ Edge） で描画して保存する）。
 //   favicon.png          … 64×64、背景は透明（SVG のアイコンに対応していない環境用）
 //   apple-touch-icon.png … 180×180、背景は薄い緑（スマホのホーム画面用）
 // 使い方（このフォルダで）: node make_favicon.js
-const { launchBrowser } = require("./launch"); // Edge で起動できないときは Chrome を使う
+const { launchBrowser } = require("./launch"); // Chrome を使う（無ければ Edge）
 const fs = require("fs");
 const path = require("path");
 

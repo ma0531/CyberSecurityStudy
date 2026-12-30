@@ -4,7 +4,7 @@
  *   メニュー ─┬─ レッスンで学ぶ（一覧 → 本文 → そのレッスンの問題）
  *             ├─ クイズに挑戦（レベル・出題数を選ぶ → クイズ → 結果）
  *             ├─ 資格一覧
- *             ├─ 個人情報保護士の問題集（分野を選ぶ → クイズ → 結果）
+ *             ├─ 個人情報保護士の学習コーナー（レッスン、分野別の問題）
  *             └─ おすすめWebサイト
  * 画面の切り替えは URL のハッシュ（#/lessons/beginner など）で行う。
  * 表示する言語（日本語・英語）は index.html が決めて、その言語のデータ（data.js / data.en.js）を読み込む。
@@ -22,7 +22,7 @@
       navLessons: "レッスン",
       navQuiz: "クイズ",
       navCerts: "資格",
-      navPractice: "問題集",
+      navPractice: "個人情報保護士",
       navSites: "おすすめWebサイト",
       aiNotice: "⚠️このサイトは生成AIで作成してますので、誤情報が含まれてる可能性があります⚠️",
       siteMeta: (date) => `最終更新日：${date}　作成者　ま～君`,
@@ -41,7 +41,7 @@
       entryLessons: ["レッスンで学ぶ", "初級、中級、上級、超級"],
       entryQuiz: ["クイズに挑戦", "初級から超級の問題から出題"],
       entryCerts: ["資格一覧", "関連する資格一覧と受験方法と申し込みサイト"],
-      entryPractice: ["個人情報保護士 問題集", "個人情報保護法・マイナンバー法・安全管理の問題"],
+      entryPractice: ["個人情報保護士", "個人情報保護法・マイナンバー法・安全管理のレッスンと問題"],
       quickTitle: "確認クイズ",
       quickSub: "学んだことを、1問でおさらいしましょう。",
       quickNext: "別の問題",
@@ -123,13 +123,13 @@
       applyHead: "申し込みの流れ",
       officialSite: "公式サイト",
       applyPage: "申込ページ",
-      practiceButton: "問題集に挑戦",
-      // 個人情報保護士の問題集
-      practiceCounts: (n) => `全 ${n} 問`,
-      practiceAll: "全分野からまとめて挑戦",
-      practiceStart: (n) => `挑戦する（${n} 問）`,
+      practiceButton: "レッスンと問題集へ",
+      // 個人情報保護士の学習コーナー
+      practiceCounts: (lessons, questions) => `レッスン ${lessons} 件 ／ 問題 ${questions} 問`,
+      practiceAll: "全分野の問題に挑戦",
+      practiceStart: (n) => `この分野の問題に挑戦（${n} 問）`,
       practiceAboutExam: "試験の概要と申し込み方法を見る",
-      practiceNotesHead: "この問題集について",
+      practiceNotesHead: "この学習コーナーについて",
       practiceLinksHead: "公式の情報",
       // その他
       notFoundTitle: "ページが見つかりません",
@@ -148,7 +148,7 @@
       navLessons: "Lessons",
       navQuiz: "Quiz",
       navCerts: "Certifications",
-      navPractice: "Practice",
+      navPractice: "Privacy",
       navSites: "Recommended Websites",
       aiNotice: "⚠️ This site was created with generative AI, so it may contain incorrect information. ⚠️",
       siteMeta: (date) => `Last updated: ${date}　Created by Ma-kun`,
@@ -167,7 +167,7 @@
       entryLessons: ["Learn with lessons", "Beginner, Intermediate, Advanced, Expert"],
       entryQuiz: ["Take a quiz", "Questions from beginner to expert"],
       entryCerts: ["Certifications", "Related certifications, how to take them, and where to apply"],
-      entryPractice: ["Personal information practice", "Questions on privacy law, My Number and security control"],
+      entryPractice: ["Personal information", "Lessons and questions on privacy law, My Number and security control"],
       quickTitle: "Quick quiz",
       quickSub: "Review what you have learned with one question.",
       quickNext: "Another question",
@@ -249,13 +249,13 @@
       applyHead: "How to apply",
       officialSite: "Official site",
       applyPage: "Application page",
-      practiceButton: "Try the question set",
-      // 個人情報保護士の問題集
-      practiceCounts: (n) => `${n} questions`,
-      practiceAll: "Try all fields together",
-      practiceStart: (n) => `Start (${n} questions)`,
+      practiceButton: "Lessons and questions",
+      // 個人情報保護士の学習コーナー
+      practiceCounts: (lessons, questions) => `${lessons} lessons / ${questions} questions`,
+      practiceAll: "Try questions from all fields",
+      practiceStart: (n) => `Try this field (${n} questions)`,
       practiceAboutExam: "See the exam overview and how to apply",
-      practiceNotesHead: "About this question set",
+      practiceNotesHead: "About this study corner",
       practiceLinksHead: "Official information",
       // その他
       notFoundTitle: "Page not found",
@@ -313,11 +313,12 @@
     };
   }
 
-  // 問題集の問題を作る。sectionId を省くと全分野から出題する。sectionName は分野の表示に使う
-  function buildPractice(sectionId) {
+  // 個人情報保護士の問題を作る。分野（sectionId）やレッスン（lessonId）で絞れる。どちらも省くと全分野から出題する
+  // sectionName は分野の表示に使う
+  function buildPractice(sectionId, lessonId) {
     const { sections, questions } = DATA.practice;
     const names = Object.fromEntries(sections.map((s) => [s.id, s.name]));
-    return shuffle(questions.filter((q) => !sectionId || q.section === sectionId))
+    return shuffle(questions.filter((q) => (!sectionId || q.section === sectionId) && (!lessonId || q.lesson_id === lessonId)))
       .map((q) => shuffleChoices({ ...q, sectionName: names[q.section] }));
   }
 
@@ -596,6 +597,23 @@
     return box;
   }
 
+  // レッスン一覧の1行分（レベル別の一覧と、個人情報保護士の学習コーナーで使う）
+  function lessonItem(lesson, count) {
+    return h(
+      "li",
+      {},
+      h(
+        "a",
+        { href: `#/lesson/${lesson.id}` },
+        h("span", { class: "lesson-id" }, lesson.id),
+        h("span", { class: "category" }, lesson.category),
+        h("strong", {}, lesson.title),
+        h("span", { class: "sub" }, T.questionCount(count)),
+        h("p", { class: "summary" }, lesson.summary)
+      )
+    );
+  }
+
   // ---- レッスン一覧画面 ----
   function renderLessonList(level) {
     if (!DATA.lessons[level]) level = "beginner";
@@ -606,7 +624,9 @@
       { class: "tabs" },
       Object.entries(LEVELS).map(([lv, name]) =>
         h("a", { class: "tab" + (lv === level ? " active" : ""), href: `#/lessons/${lv}` }, name)
-      )
+      ),
+      // 個人情報保護士のレッスンは、学習コーナーのページにある
+      h("a", { class: "tab", href: "#/practice" }, T.navPractice)
     );
 
     const list = h(
@@ -614,19 +634,7 @@
       { class: "lesson-list" },
       data.lessons.map((lesson) => {
         const count = DATA.questions[level].filter((q) => q.lesson_id === lesson.id).length;
-        return h(
-          "li",
-          {},
-          h(
-            "a",
-            { href: `#/lesson/${lesson.id}` },
-            h("span", { class: "lesson-id" }, lesson.id),
-            h("span", { class: "category" }, lesson.category),
-            h("strong", {}, lesson.title),
-            h("span", { class: "sub" }, T.questionCount(count)),
-            h("p", { class: "summary" }, lesson.summary)
-          )
-        );
+        return lessonItem(lesson, count);
       })
     );
 
@@ -643,8 +651,9 @@
     const entry = lessonMap[id];
     if (!entry) return renderNotFound();
     const { lesson, level, index } = entry;
-    const lessons = DATA.lessons[level].lessons;
-    const questions = DATA.questions[level].filter((q) => q.lesson_id === lesson.id);
+    // level が無いレッスンは、個人情報保護士のレッスン
+    const lessons = level ? DATA.lessons[level].lessons : DATA.practice.lessons;
+    const questions = (level ? DATA.questions[level] : DATA.practice.questions).filter((q) => q.lesson_id === lesson.id);
     const prev = lessons[index - 1];
     const next = lessons[index + 1];
 
@@ -652,8 +661,8 @@
       pageHeader({
         title: T.lessonTitle,
         backLabel: T.backToList,
-        backHref: `#/lessons/${level}`,
-        info: T.lessonPosition(LEVELS[level], index + 1, lessons.length),
+        backHref: level ? `#/lessons/${level}` : "#/practice",
+        info: T.lessonPosition(level ? LEVELS[level] : T.navPractice, index + 1, lessons.length),
       }),
       h(
         "article",
@@ -685,6 +694,7 @@
                   startQuiz({
                     title: `${lesson.id} ${lesson.title}`,
                     level,
+                    practice: !level,
                     lessonId: lesson.id,
                     count: null,
                     exitHash: `#/lesson/${lesson.id}`, // クイズを終えたら、このレッスンに戻る
@@ -771,7 +781,7 @@
   // 問題を用意してクイズを始める
   function startQuiz(params) {
     const questions = params.practice
-      ? buildPractice(params.sectionId)
+      ? buildPractice(params.sectionId, params.lessonId)
       : buildQuiz(params.level, params.lessonId, params.count);
     if (!questions.length) {
       alert(T.noQuestions);
@@ -1015,14 +1025,14 @@
     );
   }
 
-  // ---- 個人情報保護士の問題集（説明・分野ごとの挑戦ボタン・注意書き・公式リンク） ----
+  // ---- 個人情報保護士の学習コーナー（分野ごとのレッスンと問題・注意書き・公式リンク） ----
   function renderPractice() {
     const data = DATA.practice;
     const start = (title, sectionId) =>
       startQuiz({ title, practice: true, sectionId, exitHash: "#/practice" });
 
     render(
-      pageHeader({ title: data.title, backLabel: T.backMenu, info: T.practiceCounts(data.questions.length) }),
+      pageHeader({ title: data.title, backLabel: T.backMenu, info: T.practiceCounts(data.lessons.length, data.questions.length) }),
       h("p", {}, data.description),
       h(
         "p",
@@ -1037,6 +1047,13 @@
           { class: "card practice-section" },
           h("h2", {}, section.name),
           h("p", { class: "sub" }, section.description),
+          h(
+            "ol",
+            { class: "lesson-list" },
+            data.lessons
+              .filter((lesson) => lesson.section === section.id)
+              .map((lesson) => lessonItem(lesson, data.questions.filter((q) => q.lesson_id === lesson.id).length))
+          ),
           h("button", { class: "btn", type: "button", onclick: () => start(section.name, section.id) }, T.practiceStart(count))
         );
       }),
@@ -1120,7 +1137,11 @@
       lessonMap[lesson.id] = { lesson, level, index };
     });
   }
-  const lessonCount = Object.keys(lessonMap).length;
+  const lessonCount = Object.keys(lessonMap).length; // ホームに出す件数（レベル別のレッスンだけ）
+  // 個人情報保護士のレッスンも ID で引けるようにする（level は付けない）
+  DATA.practice.lessons.forEach((lesson, index) => {
+    lessonMap[lesson.id] = { lesson, index };
+  });
   const questionCounts = {};
   for (const level of Object.keys(LEVELS)) {
     questionCounts[level] = DATA.questions[level].length;

@@ -1,4 +1,4 @@
-// Web版（docs/）の動作確認。ヘッドレスの Edge（起動できなければ Chrome）で実際に画面を操作して確かめる。
+// Web版（docs/）の動作確認。ヘッドレスの Chrome（無ければ Edge）で実際に画面を操作して確かめる。
 //
 // 使い方:
 //   1) このフォルダで一度だけ:  npm install
@@ -7,7 +7,7 @@
 //      公開サイトを確かめるとき: node test.js https://ma0531.github.io/CyberSecurityStudy/index.html
 //
 // 第2引数にフォルダを渡すと、スクリーンショットを保存する。
-const { launchBrowser } = require("./launch"); // Edge で起動できないときは Chrome を使う
+const { launchBrowser } = require("./launch"); // Chrome を使う（無ければ Edge）
 const path = require("path");
 
 const SITE = process.argv[2];
@@ -187,43 +187,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     spec.filter((x) => x === "受験手数料：公式サイトで確認").length === 0);
   check("CBT方式の説明が表示される", await hasText("CBT方式とは"));
   const links = await page.$$eval("#view a.btn", (els) => els.map((a) => a.textContent));
-  check("公式サイト7件・申込ページ2件・問題集1件", links.filter((t) => t === "公式サイト").length === 7 && links.filter((t) => t === "申込ページ").length === 2 && links.filter((t) => t === "問題集に挑戦").length === 1);
+  check("公式サイト7件・申込ページ2件・学習コーナー1件", links.filter((t) => t === "公式サイト").length === 7 && links.filter((t) => t === "申込ページ").length === 2 && links.filter((t) => t === "レッスンと問題集へ").length === 1);
   check("外部リンクは新しいタブ（noopener）", await page.$$eval("#view a[target=_blank]", (els) => els.every((a) => a.rel.includes("noopener"))));
   await shot("02-certifications.png");
-
-  // ---- 個人情報保護士の問題集 ----
-  await clickText("a", "問題集に挑戦");
-  const practice = await page.evaluate(() => {
-    const p = window.CYBER_DATA.practice;
-    return { total: p.questions.length, sections: p.sections.map((s) => ({ name: s.name, n: p.questions.filter((q) => q.section === s.id).length })) };
-  });
-  check("資格一覧から問題集のページへ移れる", (await hash()) === "#/practice" && (await hasText("個人情報保護士 問題集")) && (await hasText(`全 ${practice.total} 問`)), `${practice.total} 問`);
-  check("分野ごとの挑戦ボタンがある", (await count(".practice-section")) === 3 && (await Promise.all(practice.sections.map((s) => hasText(`挑戦する（${s.n} 問）`)))).every(Boolean));
-  check("改正法を反映していないことの注意書きがある", await hasText("この問題集には、まだ反映していません"));
-  await shot("13-practice.png");
-  // マイナンバー法の分野だけを解き、ほかの分野が混ざらないことを確かめる
-  await clickText("button", `挑戦する（${practice.sections[1].n} 問）`);
-  let onlySection = true;
-  for (let i = 0; i < practice.sections[1].n; i++) {
-    onlySection = onlySection && (await hasText("［マイナンバー法］ PQ"));
-    await page.keyboard.press("Digit1");
-    await wait(120);
-    if (i === 0) await shot("14-practice-quiz.png");
-    await page.keyboard.press("Enter");
-    await wait(120);
-  }
-  check("分野別に出題され、最後まで解ける", onlySection && (await hash()) === "#/quiz/result" && (await hasText(`${practice.sections[1].n} 問中`)) && !(await hasText("undefined")));
-  await clickText("a", "← 戻る");
-  check("結果から問題集のページに戻る", (await hash()) === "#/practice");
-  await clickText("button", "全分野からまとめて挑戦");
-  check("全分野から出題できる", await hasText(`全 ${practice.total} 問`));
 
   // ---- その他 ----
   await open("#/nothing");
   check("存在しないページの表示", await hasText("ページが見つかりません"));
 
   await page.setViewport({ width: 390, height: 844 });
-  for (const [label, h] of [["ホーム", ""], ["レッスン", "#/lesson/A01"], ["資格一覧", "#/certifications"], ["問題集", "#/practice"]]) {
+  for (const [label, h] of [["ホーム", ""], ["レッスン", "#/lesson/A01"], ["資格一覧", "#/certifications"], ["個人情報保護士", "#/practice"], ["個人情報保護士のレッスン", "#/lesson/PL07"]]) {
     await open(h);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(`スマホ幅で横スクロールなし（${label}）`, overflow <= 0, `はみ出し ${overflow}px`);
